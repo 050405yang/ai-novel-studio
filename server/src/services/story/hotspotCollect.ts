@@ -87,14 +87,24 @@ export function parseMeme(json: any): Array<{ title?: unknown; url?: unknown; no
   }))
 }
 
-type SeedParser = (json: unknown) => Array<{ title?: unknown; url?: unknown; note?: unknown; tags?: unknown }>
-const parsers = new Map<string, SeedParser>([
-  ['baidu', parseBaiduHot], ['toutiao', parseToutiaoHot], ['zhihu', parseZhihuHot],
-  ['bilibili', parseBilibiliHot], ['tieba', parseTiebaHot], ['baike', parseBaike], ['meme', parseMeme]
-])
+type ParsedSeed = { title?: unknown; url?: unknown; note?: unknown; tags?: unknown }
+
+// 各来源只调用固定解析器，外部参数不能选择对象方法。
+function parseSource(source: string, json: unknown): ParsedSeed[] {
+  switch (source) {
+    case 'baidu': return parseBaiduHot(json)
+    case 'toutiao': return parseToutiaoHot(json)
+    case 'zhihu': return parseZhihuHot(json)
+    case 'bilibili': return parseBilibiliHot(json)
+    case 'tieba': return parseTiebaHot(json)
+    case 'baike': return parseBaike(json)
+    case 'meme': return parseMeme(json)
+    default: return []
+  }
+}
 
 function sourceInfo(source: string): SourceInfo | undefined {
-  return parsers.has(source) && Object.hasOwn(HOTSPOT_SOURCES, source) ? HOTSPOT_SOURCES[source] : undefined
+  return Object.hasOwn(HOTSPOT_SOURCES, source) ? HOTSPOT_SOURCES[source] : undefined
 }
 
 /** 白名单端点的最终 URL（keyword 源拼 encodeURIComponent）。 */
@@ -116,8 +126,7 @@ type FetchLike = (url: string, init?: RequestInit) => Promise<{ ok: boolean; sta
 export async function fetchHotspotSeeds(opts: { source: string; keyword?: string; limit?: number; fetchImpl?: FetchLike }): Promise<FetchSeedsResult> {
   const { source, keyword = '', limit = 20 } = opts
   const info = sourceInfo(source)
-  const parse = parsers.get(source)
-  if (!info || !parse) return { ok: false, code: 'HOTSPOT_SOURCE_UNKNOWN', seeds: [], report: `未知采集源「${oneLine(source, 40)}」；可用 ${Object.keys(HOTSPOT_SOURCES).join(' / ')}。` }
+  if (!info) return { ok: false, code: 'HOTSPOT_SOURCE_UNKNOWN', seeds: [], report: `未知采集源「${oneLine(source, 40)}」；可用 ${Object.keys(HOTSPOT_SOURCES).join(' / ')}。` }
   const kw = oneLine(keyword, 60)
   if (info.kind === 'query' && !kw) return { ok: false, code: 'HOTSPOT_KEYWORD_REQUIRED', seeds: [], report: `采集源「${info.label}」需要 keyword（检索关键词）。` }
   const asked = Number(limit)
@@ -132,7 +141,7 @@ export async function fetchHotspotSeeds(opts: { source: string; keyword?: string
   if (!res || !res.ok) return { ok: false, code: 'HOTSPOT_FETCH_FAILED', seeds: [], report: `联网采集失败（${info.label}）：HTTP ${res?.status ?? '无响应'}` }
   let json: unknown
   try { json = await res.json() } catch { return { ok: false, code: 'HOTSPOT_FETCH_INVALID', seeds: [], report: `联网采集失败（${info.label}）：响应不是 JSON` } }
-  const seeds = parse(json).map((s) => ({
+  const seeds = parseSource(source, json).map((s) => ({
     title: oneLine(s.title, HOTSPOT_TITLE_MAX),
     url: httpUrl(s.url),
     note: oneLine(s.note, NOTE_MAX),

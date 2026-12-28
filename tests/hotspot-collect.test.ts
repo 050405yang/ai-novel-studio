@@ -26,6 +26,23 @@ describe('story/hotspot-collect', () => {
     expect(requested).toBe(false)
   })
 
+  it('所有当前来源仅走对应的静态解析分支', async () => {
+    const cases: Record<string, unknown> = {
+      baidu: { data: { cards: [{ content: [{ content: [{ word: '样本' }] }] }] } },
+      toutiao: { data: [{ Title: '样本' }] },
+      zhihu: { data: [{ target: { title: '样本' } }] },
+      bilibili: { list: [{ keyword: '样本' }] },
+      tieba: { data: { bang_topic: { topic_list: [{ topic_name: '样本' }] } } },
+      baike: { title: '样本', name: '样本' },
+      meme: { items: [{ title: '样本' }] }
+    }
+    expect(Object.keys(cases).sort()).toEqual(Object.keys(HOTSPOT_SOURCES).sort())
+    for (const [source, data] of Object.entries(cases)) {
+      const result = await fetchHotspotSeeds({ source, keyword: '样本', fetchImpl: async () => ({ ok: true, json: async () => data }) })
+      expect(result.seeds[0]?.title, source).toBe('样本')
+    }
+  })
+
   it('采集只连接预设地址，禁止跟随重定向', async () => {
     let target = ''
     let redirect: RequestRedirect | undefined
