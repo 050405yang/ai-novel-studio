@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { rateLimit } from 'express-rate-limit'
 import type { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { countUnresolvedBlocking } from '../services/consistency/reviewFindings'
@@ -27,10 +28,19 @@ export interface ExportRouteDeps {
 
 export function createExportRouter(db: DatabaseSync, deps: ExportRouteDeps = {}): Router {
   const router = Router()
+  // 生成文件与预览分开计数，连续预览不会用完下载额度。
+  const exportLimit = rateLimit({
+    windowMs: 60_000, limit: 30, standardHeaders: true, legacyHeaders: false,
+    message: { code: 'EXPORT_RATE_LIMIT', error: '导出次数过多，请稍后重试' }
+  })
+  const previewLimit = rateLimit({
+    windowMs: 60_000, limit: 60, standardHeaders: true, legacyHeaders: false,
+    message: { code: 'PREVIEW_RATE_LIMIT', error: '预览次数过多，请稍后重试' }
+  })
 
   // v1.0 后续（A5 导出预览）：整本书导出前的结构化预览数据（camelCase，客户端 .prose 渲染）。
   // 与 /export 共用同一份"已写章节"查询，保证预览与真实导出内容一致。
-  router.get('/:novelId/export-preview', (req, res, next) => {
+  router.get('/:novelId/export-preview', previewLimit, (req, res, next) => {
     try {
       const novelId = Number(req.params.novelId)
       const novel = db.prepare('SELECT title, inspiration FROM novel WHERE id = ?').get(novelId) as
@@ -71,7 +81,7 @@ export function createExportRouter(db: DatabaseSync, deps: ExportRouteDeps = {})
     }
   })
 
-  router.get('/:novelId/export', async (req, res, next) => {
+  router.get('/:novelId/export', exportLimit, async (req, res, next) => {
     try {
       const novelId = Number(req.params.novelId)
       const format = z.enum(['txt', 'md', 'epub', 'docx']).parse(req.query.format ?? 'txt')

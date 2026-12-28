@@ -22,7 +22,8 @@ export function precheckReference(filename: string, text: string): {
   const title = filename.replace(/\.(txt|md|markdown|epub)$/i, '') || '未命名参考书'
   const warnings: string[] = []
   if (!src.trim()) throw Object.assign(new Error('文件内容为空'), { status: 400 })
-  const re = /(?:^|\n)\s*(第[零一二三四五六七八九十百千0-9]{1,8}[章节卷回][^\n]{0,40})/g
+  // 缩进只在本行匹配，连续空行各自只扫描一次，仍保留原文偏移。
+  const re = /(?:^|\n)[^\S\n]*(第[零一二三四五六七八九十百千0-9]{1,8}[章节卷回][^\n]{0,40})/g
   const hits: Array<{ title: string; pos: number }> = []
   let m: RegExpExecArray | null
   while ((m = re.exec(src)) !== null) {

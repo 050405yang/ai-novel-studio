@@ -1,6 +1,6 @@
 # 数据模型
 
-> SQLite（node:sqlite 核心路径，WAL + 外键）。迁移清单以 `server/src/db/migrate.ts` 为准（当前 22 版），历史迁移不可删除。
+> SQLite（node:sqlite 核心路径，WAL + 外键）。迁移清单以 `server/src/db/migrate.ts` 为准（当前 v43），历史迁移不可删除。
 
 ## 核心表
 

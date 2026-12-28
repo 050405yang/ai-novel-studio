@@ -1,6 +1,6 @@
 {
   "name": "ai-novel-studio",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "AI 小说创作工作台（个人二次开发，仍在修改阶段）",
   "main": "out/main/index.js",
   "author": "ai-novel-studio",

@@ -191,3 +191,25 @@ describe('导出路由四分支接线（txt/md/docx/epub）', () => {
     db.close()
   })
 })
+
+it('连续导出受限后仍可正常预览，返回明确的重试提示', async () => {
+  const db = makeDb()
+  try {
+    const id = seed(db)
+    await withExportServer(db, undefined, async base => {
+      const url = base + '/' + id + '/export'
+      for (let i = 0; i < 30; i++) {
+        const response = await fetch(url)
+        expect(response.status).toBe(200)
+        await response.arrayBuffer()
+      }
+      const capped = await fetch(url)
+      expect(capped.status).toBe(429)
+      expect(Number(capped.headers.get('retry-after'))).toBeGreaterThan(0)
+      expect(await capped.json()).toMatchObject({ code: 'EXPORT_RATE_LIMIT' })
+      const preview = await fetch(url + '-preview')
+      expect(preview.status).toBe(200)
+      await preview.json()
+    })
+  } finally { db.close() }
+})

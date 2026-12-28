@@ -90,12 +90,23 @@ app.on('browser-window-created', (_, win) => {
       if (config.base) break
       await delay(200)
     }
+    if (!/^http:\/\/127\.0\.0\.1:\d{1,5}\/api$/.test(config?.base) || !config.token) throw Error('本地服务未就绪')
     const api = async (path, method = 'GET', body) => {
-      const r = await fetch(config.base + path, { method, headers: { 'Content-Type': 'application/json', 'X-App-Token': config.token }, body: body ? JSON.stringify(body) : undefined })
+      const r = await fetch(config.base + path, { method, redirect: 'error', signal: AbortSignal.timeout(10000), headers: { 'Content-Type': 'application/json', 'X-App-Token': config.token }, body: body ? JSON.stringify(body) : undefined })
       const t = await r.text()
       let j = null
       try { j = JSON.parse(t) } catch { j = t }
       return { status: r.status, json: j }
+    }
+    // 在测试进程轮询服务，页面代码和失败日志均不拼入凭据。
+    const waitForApi = async (path, matches, timeout = 20000) => {
+      const deadline = Date.now() + timeout
+      while (Date.now() < deadline) {
+        const { status, json } = await api(path)
+        if (status === 200 && json && matches(json)) return
+        await delay(150)
+      }
+      throw Error('本机接口未到达预期状态 ' + path)
     }
     win.setMinimumSize(900, 600)
     win.setSize(1500, 960)
@@ -153,11 +164,11 @@ app.on('browser-window-created', (_, win) => {
       if (edited !== 'ok') throw Error('契约面板未找到')
       await delay(150)
       await js(`(() => { const p = Array.from(document.querySelectorAll('.panel')).find((x) => x.textContent.includes('题材与读者定位')); const b = Array.from(p.querySelectorAll('button')).find((b) => b.textContent.trim() === '保存'); b.click(); return true })()`)
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + novelId + '/contracts')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return j.parts?.find(p=>p.key==='genre_positioning')?.state==='confirmed' && j.parts?.find(p=>p.key==='genre_positioning')?.body.includes('手编契约') })()`)
+      await waitForApi('/novels/' + novelId + '/contracts', j => j.parts?.find(p=>p.key==='genre_positioning')?.state==='confirmed' && j.parts?.find(p=>p.key==='genre_positioning')?.body.includes('手编契约'))
       await js(`(() => { const p = Array.from(document.querySelectorAll('.panel')).find((x) => x.textContent.includes('创作禁区与不可妥协项')); const b = Array.from(p.querySelectorAll('button')).find((b) => b.textContent.trim() === '留白'); b.click(); return true })()`)
       await delay(150)
       await js(`(() => { const p = Array.from(document.querySelectorAll('.panel')).find((x) => x.textContent.includes('创作禁区与不可妥协项')); const b = Array.from(p.querySelectorAll('button')).find((b) => b.textContent.trim() === '保存'); b.click(); return true })()`)
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + novelId + '/contracts')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return j.parts?.find(p=>p.key==='taboos')?.state==='blank' })()`)
+      await waitForApi('/novels/' + novelId + '/contracts', j => j.parts?.find(p=>p.key==='taboos')?.state==='blank')
       await shot('02-contract-parts')
       return { edited: true }
     })
@@ -171,7 +182,7 @@ app.on('browser-window-created', (_, win) => {
       await fill('input[placeholder^="名称（必填）"]', '临江古玩街')
       await fill('textarea[placeholder^="描述/设定正文"]', '黄昏灯笼亮起的老街')
       await clickText('保存条目')
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + novelId + '/worldbook/entries')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return j.entries?.some(e=>e.name==='临江古玩街') })()`)
+      await waitForApi('/novels/' + novelId + '/worldbook/entries', j => j.entries?.some(e=>e.name==='临江古玩街'))
       await wait("Array.from(document.querySelectorAll('.panel')).some((p) => p.textContent.includes('临江古玩街') && !p.querySelector('textarea'))", 10000)
       await js(`(() => {
         const card = Array.from(document.querySelectorAll('.panel')).find((p) => p.textContent.includes('临江古玩街') && p.querySelector('textarea') === null)
@@ -190,7 +201,7 @@ app.on('browser-window-created', (_, win) => {
         return true
       })()`)
       await clickLast('保存条目')
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + novelId + '/worldbook/entries')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return j.entries?.some(e=>e.name==='临江古玩街' && e.description.includes('更新后的描述')) })()`)
+      await waitForApi('/novels/' + novelId + '/worldbook/entries', j => j.entries?.some(e=>e.name==='临江古玩街' && e.description.includes('更新后的描述')))
       await shot('03-worldbook')
       return { ok: true }
     })
@@ -204,7 +215,7 @@ app.on('browser-window-created', (_, win) => {
       await fill('input[placeholder="主角 / 配角 / 反派"]', '主角')
       await fill('textarea[placeholder="性格与行为习惯"]', '冷静谨慎')
       await clickText('保存角色卡')
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + novelId + '/characters')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return j.characters?.some(c=>c.name==='林默' && c.personality==='冷静谨慎') })()`)
+      await waitForApi('/novels/' + novelId + '/characters', j => j.characters?.some(c=>c.name==='林默' && c.personality==='冷静谨慎'))
       await shot('04-character-full')
       return { ok: true }
     })
@@ -227,7 +238,7 @@ app.on('browser-window-created', (_, win) => {
         return true
       })()`)
       await clickText('保存卷纲')
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + demoId + '/volumes/' + demoVolId + '/plan')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return j.plan?.sections?.narrativeStructure?.includes('走查修改') })()`)
+      await waitForApi('/novels/' + demoId + '/volumes/' + demoVolId + '/plan', j => j.plan?.sections?.narrativeStructure?.includes('走查修改'))
       await clickText('细纲')
       await wait("document.body.textContent.includes('章细纲 ·')")
       await js(`(() => {
@@ -311,14 +322,14 @@ app.on('browser-window-created', (_, win) => {
       await wait("Boolean(document.querySelector('[data-testid=\"publish-panel\"]'))", 20000)
       await wait("(() => { const b = document.querySelector('[data-testid=\"publish-check-btn\"]'); return b && !b.disabled })()", 15000)
       await fill('[data-testid="publish-platform-select"]', 'fanqie')
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + novelId + '/publish-kit')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return j.platform === 'fanqie' })()`, 15000)
+      await waitForApi('/novels/' + novelId + '/publish-kit', j => j.platform === 'fanqie', 15000)
       await wait("(() => { const b = document.querySelector('[data-testid=\"publish-generate\"]'); return b && !b.disabled })()", 15000)
       await js("document.querySelector('[data-testid=\"publish-generate\"]').click()")
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + novelId + '/publish-kit')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return (j.fields?.find(f=>f.key==='blurb')?.value?.length || 0) >= 50 && j.fields?.find(f=>f.key==='book_title')?.status === 'suggested' })()`, 20000)
+      await waitForApi('/novels/' + novelId + '/publish-kit', j => (j.fields?.find(f=>f.key==='blurb')?.value?.length || 0) >= 50 && j.fields?.find(f=>f.key==='book_title')?.status === 'suggested', 20000)
       await wait("(() => { const b = document.querySelector('[data-testid=\"publish-save\"]'); return b && !b.disabled })()", 15000)
       await fill('[data-testid="publish-field-blurb"]', '太短简介')
       await js("document.querySelector('[data-testid=\"publish-save\"]').click()")
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + novelId + '/publish-kit')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return j.fields?.find(f=>f.key==='blurb')?.value === '太短简介' })()`, 15000)
+      await waitForApi('/novels/' + novelId + '/publish-kit', j => j.fields?.find(f=>f.key==='blurb')?.value === '太短简介', 15000)
       await wait("(() => { const b = document.querySelector('[data-testid=\"publish-check-btn\"]'); return b && !b.disabled })()", 15000)
       await js("document.querySelector('[data-testid=\"publish-check-btn\"]').click()")
       await wait("document.querySelector('[data-testid=\"publish-check-list\"]')?.textContent.includes('简介')", 20000)
@@ -348,7 +359,7 @@ app.on('browser-window-created', (_, win) => {
       await wait("(() => { const b = document.querySelector('[data-testid=\"publish-save\"]'); return b && !b.disabled })()", 15000)
       await fill('[data-testid="publish-field-blurb"]', '雨夜小镇的守灯人每次点灯都要交出一段记忆；灯灭的夜里，他必须决定用哪一段记忆换回整条街的光，也要查明是谁在暗中收集这些记忆。')
       await js("document.querySelector('[data-testid=\"publish-save\"]').click()")
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + novelId + '/publish-kit')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return j.fields?.find(f=>f.key==='blurb')?.status === 'suggested' })()`, 15000)
+      await waitForApi('/novels/' + novelId + '/publish-kit', j => j.fields?.find(f=>f.key==='blurb')?.status === 'suggested', 15000)
       const pc = await api(`/novels/${novelId}/publish-check`, 'POST', { platform: 'fanqie' })
       if (pc.json.summary?.fail !== 0) throw Error('修正简介后仍有失败：' + JSON.stringify((pc.json.results || []).filter((r) => r.level === 'fail')))
       await js("document.querySelector('.chapter-export summary')?.click()")
@@ -379,7 +390,7 @@ app.on('browser-window-created', (_, win) => {
       await wait('Boolean(document.querySelector(\'[data-testid="settle-run"]:enabled\'))')
       await js('document.querySelector(\'[data-testid="settle-run"]\').click()')
       await wait('Boolean(document.querySelector(\'[data-testid="settle-progress"][data-status="done"]\'))', 20000)
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + demoId + '/settle/candidates?status=pending')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return Array.isArray(j.candidates) && j.candidates.length > 0 })()`, 20000)
+      await waitForApi('/novels/' + demoId + '/settle/candidates?status=pending', j => Array.isArray(j.candidates) && j.candidates.length > 0, 20000)
       await wait("document.body.textContent.includes('待处理')")
       await shot('08-settle-candidates')
       const cands = await api(`/novels/${demoId}/settle/candidates?status=pending`)
@@ -439,13 +450,13 @@ app.on('browser-window-created', (_, win) => {
       await delay(250)
       await wait("document.body.textContent.includes('确认将本书标记为已完本')", 10000)
       await clickLast('确认完本')
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + demoId + '/completion')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return j.done === true })()`)
+      await waitForApi('/novels/' + demoId + '/completion', j => j.done === true)
       await shot('13-completed-state')
       await clickText('取消完本')
       await delay(250)
       await wait("document.body.textContent.includes('取消完本后本书恢复为写作中')", 10000)
       await clickLast('取消完本')
-      await wait(`(async()=>{ const r = await fetch(${JSON.stringify(config.base + '/novels/' + demoId + '/completion')}, {headers:{'X-App-Token':${JSON.stringify(config.token)}}}); const j = await r.json(); return j.done === false })()`)
+      await waitForApi('/novels/' + demoId + '/completion', j => j.done === false)
       return { ok: true }
     })
 

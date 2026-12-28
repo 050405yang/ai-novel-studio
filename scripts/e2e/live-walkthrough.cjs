@@ -1,21 +1,27 @@
-// 真实模型全流程走查（live-walkthrough）：打包态 Electron + 独立 userData + 真实网关（key 只经 env 传入，不落盘/不入证据）。
+// 真实模型全流程走查（live-walkthrough）：打包态 Electron + 独立 userData + 真实网关（请保护本地测试目录和走查记录）。
 // 覆盖：首启跳过 → 设置页新增供应商 + 连接测试 → 建书 → AI 方向/书名/项目设定/宏观规划 → 卷规划 → 空章节页 CTA → 节奏板 → 章节清单
 //       → 生成正文(SSE) → 体检扫描 → 展开 → 让 AI 修这句 → 采用 → 从光标续写 → 采用 → 去 AI 味扫描/评分 → 导出预览 + TXT/EPUB 导出 → 统计 → 工作台进度。
+// 仅显式配置且确认服务地址后运行，隔离走查不会调用这个入口。
+const API_KEY = process.env.LIVE_API_KEY
+const BASE_URL = process.env.LIVE_BASE_URL?.trim()
+const MODEL = process.env.LIVE_MODEL || 'deepseek-v4.1-flash'
+if (!API_KEY || !BASE_URL || !URL.canParse(BASE_URL)) {
+  console.error('真实模型走查需要明确配置 LIVE_API_KEY 和 LIVE_BASE_URL，会消耗额度')
+  process.exit(2)
+}
+const endpoint = new URL(BASE_URL)
+if (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password || endpoint.search || endpoint.hash) {
+  console.error('请使用已核实的 HTTPS 模型服务地址，去掉凭据、查询参数和片段')
+  process.exit(2)
+}
 const { app, BrowserWindow } = require('electron')
-const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = require('node:fs')
+const { mkdtempSync, mkdirSync, writeFileSync } = require('node:fs')
 const { join } = require('node:path')
 const { captureWithRetry } = require('./capture.cjs')
 const root = join(__dirname, '../..')
 const RESUME = process.env.LIVE_RESUME === '1'
 const data = RESUME && process.env.LIVE_DATA_DIR ? process.env.LIVE_DATA_DIR : mkdtempSync(join(root, 'release/live-data-'))
 const out = mkdtempSync(join(root, 'release/live-walkthrough-'))
-const API_KEY = process.env.LIVE_API_KEY
-const BASE_URL = process.env.LIVE_BASE_URL || 'https://mengapi.top/v1'
-const MODEL = process.env.LIVE_MODEL || 'deepseek-v4.1-flash'
-if (!API_KEY) {
-  console.error('LIVE_API_KEY env missing')
-  process.exit(2)
-}
 app.setPath('userData', data)
 app.setPath('sessionData', data)
 delete process.env.ELECTRON_RENDERER_URL
@@ -186,7 +192,6 @@ app.on('browser-window-created', (_, win) => {
     let providerId = 0
     let novelId = RESUME ? Number(process.env.LIVE_NOVEL_ID || 1) : 0
     let chapterId = 0
-    let firstTitle = ''
 
     // 1) 首启引导：跳过（离线可试看）
     await step('首启引导：跳过进入书架', async () => {
@@ -317,7 +322,6 @@ app.on('browser-window-created', (_, win) => {
       if (!picked) throw Error('候选书名为空')
       // 书名输入失焦保存（focusout 冒泡到 React onBlur）
       await js(`(() => { const i = document.querySelector('input[placeholder="确认书名"]'); if (i) { i.focus(); i.dispatchEvent(new FocusEvent('focusout', { bubbles: true })); i.blur() } })()`)
-      firstTitle = picked
       let titleVia = 'blur'
       const t1 = Date.now()
       let dbTitle = ''
@@ -420,7 +424,7 @@ app.on('browser-window-created', (_, win) => {
     await step('卷规划：生成章节清单（卷1）', async () => {
       requireOk('chapters-plan')
       const vols = (await apiJson(`/novels/${novelId}/volumes`)).volumes || []
-      const vol = vols[0]
+      if (!vols[0]) throw Error('缺少卷，无法生成章节清单')
       const t0 = Date.now()
       const clicked = await js(`(() => {
         const b = Array.from(document.querySelectorAll('button')).find(b => b.textContent.trim() === '生成章节清单')
@@ -442,7 +446,6 @@ app.on('browser-window-created', (_, win) => {
       const first = chapters[0]
       if (!first) throw Error('没有章节')
       chapterId = first.id
-      firstTitle = first.title
       await wait("Array.from(document.querySelectorAll('.workspace-resource button')).length > 0", 10000)
       const clicked = await js(`(() => {
         const root = document.querySelector('.workspace-resource') || document

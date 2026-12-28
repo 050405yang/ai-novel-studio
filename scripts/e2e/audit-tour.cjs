@@ -42,7 +42,7 @@ app.on('browser-window-created', (_, win) => {
     const wait = async (code, timeout = 20000) => {
       const t0 = Date.now()
       while (Date.now() - t0 < timeout) {
-        try { if (await js(code)) return true } catch {}
+        try { if (await js(code)) return true } catch { /* 页面重载时等待下一次轮询。 */ }
         await delay(150)
       }
       throw Error('timeout: ' + code)
@@ -75,16 +75,18 @@ app.on('browser-window-created', (_, win) => {
         if (config.base) break
         await delay(200)
       }
+      if (!/^http:\/\/127\.0\.0\.1:\d{1,5}\/api$/.test(config?.base) || !config.token) throw Error('本地服务未就绪')
       const api = async (path, method = 'GET', body) => {
-        const r = await fetch(config.base + path, { method, headers: { 'Content-Type': 'application/json', 'X-App-Token': config.token }, body: body ? JSON.stringify(body) : undefined })
+        const r = await fetch(config.base + path, { method, redirect: 'error', signal: AbortSignal.timeout(10000), headers: { 'Content-Type': 'application/json', 'X-App-Token': config.token }, body: body ? JSON.stringify(body) : undefined })
         const text = await r.text()
         let json = null
-        try { json = JSON.parse(text) } catch {}
+        try { json = JSON.parse(text) } catch { /* 非 JSON 响应由调用方检查状态码与原始文本。 */ }
         return { status: r.status, json, text }
       }
       await api('/settings/onboarding/skip', 'POST')
       const demo = await api('/novels/import-demo', 'POST')
       const novelId = demo.json?.novelId || (await api('/novels')).json?.find?.(n => String(n.title).includes('演示书'))?.id || 1
+      if (!Number.isSafeInteger(novelId) || novelId < 1) throw Error('无效的演示书编号')
       const meta = { novelId, demoStatus: demo.status }
       const detail = await api(`/novels/${novelId}`)
       const novel = detail.json?.novel || detail.json || {}
@@ -133,13 +135,28 @@ app.on('browser-window-created', (_, win) => {
       win.setSize(1440, 900)
 
       // 工作台：展开所有分组，逐个步骤点开并取文本/截图
+      // 只把本地计算出的数字序号传给页面，文字匹配留在测试进程。
+      const clickWorkspace = async (kind, label) => {
+        const selectors = {
+          group: '.workspace-group-head',
+          step: '.workspace-step',
+          tab: '.workspace-resource button'
+        }
+        const selector = selectors[kind]
+        const nodes = "Array.from(document.querySelectorAll('" + selector + "'))"
+        const items = await js(nodes + ".map(b => ({ label: (b.querySelector('.workspace-step-label') || b).textContent.trim(), expanded: b.getAttribute('aria-expanded') === 'true' }))")
+        const index = items.findIndex(item => kind === 'group' ? item.label.startsWith(label) : item.label === label)
+        if (index < 0) return false
+        if (kind === 'group' && items[index].expanded) return true
+        return js("(() => { const b = " + nodes + "[" + index + "]; if (!b) return false; b.click(); return true })()")
+      }
       const stepNames = ['项目设定', '创作约束', '世界观', '角色', '卷 / 章节规划', '写法引擎', '体检', '创作辅助', '关系图', '拆书', 'AI 团队']
       for (const g of ['写前', '规划', '质量']) {
-        await js(`(() => { const b = Array.from(document.querySelectorAll('.workspace-group-head')).find(x => x.textContent.trim().startsWith(${JSON.stringify(g)})); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); return true })()`)
+        await clickWorkspace('group', g)
         await delay(120)
       }
       for (const label of stepNames) {
-        const ok = await js(`(() => { const b = Array.from(document.querySelectorAll('.workspace-step')).find(x => { const l = x.querySelector('.workspace-step-label'); return l && l.textContent.trim() === ${JSON.stringify(label)} }); if (!b) return false; b.click(); return true })()`)
+        const ok = await clickWorkspace('step', label)
         if (!ok) { pages.push({ name: 'workspace-' + label, missing: true }); continue }
         await delay(900)
         await snap('workspace-' + label)
@@ -156,7 +173,7 @@ app.on('browser-window-created', (_, win) => {
       await snap('chapter-writing')
       // 左侧资源页签
       for (const tab of ['角色', '设定', '规则']) {
-        const ok = await js(`(() => { const b = Array.from(document.querySelectorAll('.workspace-resource button')).find(x => x.textContent.trim() === ${JSON.stringify(tab)}); if (!b) return false; b.click(); return true })()`)
+        const ok = await clickWorkspace('tab', tab)
         await delay(500)
         await snap('chapter-resource-' + tab, { tabClicked: ok })
       }

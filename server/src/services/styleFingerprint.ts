@@ -29,7 +29,7 @@ export function computeStyleFingerprint(text: string): StyleFingerprint | null {
   // 句切分（按句末标点）
   const sentences = cleaned
     .split(SENTENCE_END)
-    .map((s) => s.replace(/^[\n\s]+|[\n\s]+$/g, ''))
+    .map((s) => s.trim())
     .filter((s) => s.length > 0)
   if (sentences.length < 10) return null
 

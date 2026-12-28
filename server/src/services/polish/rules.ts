@@ -152,7 +152,7 @@ function formatPlatform(input: string, profile: PlatformProfile = getPlatformPro
     text = cleaned
   }
   // 5) 段落规范：去行尾空白 + 段间空行（profile 控制）/压缩多余空行
-  const paras = text.split(/\n+/).map((p) => p.replace(/[\s\u3000]+$/g, '').replace(/^[\s\u3000]+/g, '')).filter((p) => p.trim())
+  const paras = text.split(/\n+/).map((p) => p.trim()).filter(Boolean)
   const sep = profile.paragraphRules.value.blankLineBetweenParas ? '\n\n' : '\n'
   const normalized = paras.join(sep)
   if (normalized !== text) {

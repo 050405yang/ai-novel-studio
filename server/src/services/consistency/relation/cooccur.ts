@@ -87,7 +87,9 @@ export function analyzeCooccurrence(input: { chapters?: RelationChapter[]; index
   }
 
   const win = Math.max(1, Math.min(8, Number(input.window) || 2))
-  const trendSegments = Math.max(2, Math.min(12, Number(input.trendSegments) || 5))
+  // 和路由的 2–12 段约束一致。直接调用时也只分配固定上限的趋势表。
+  const maxSegments = 12
+  const trendSegments = Math.trunc(Math.max(2, Math.min(maxSegments, Number(input.trendSegments) || 5)))
   const matcher = buildMatcher(index)
 
   const cast = new Map<string, { name: string; mentions: number; chapters: Set<number>; windows: number }>()
@@ -174,7 +176,7 @@ export function analyzeCooccurrence(input: { chapters?: RelationChapter[]; index
   const span = Math.max(1, lastChapter - firstChapter + 1)
   const pairRows: PairRow[] = [...pairs.values()].map((p) => {
     const chs = [...p.chapters].sort((a, b) => a - b)
-    const trend = new Array<number>(trendSegments).fill(0)
+    const trend = new Array<number>(maxSegments).fill(0).slice(0, trendSegments)
     for (const [no, n] of p.perChapter) {
       const seg = Math.min(trendSegments - 1, Math.floor(((no - firstChapter) / span) * trendSegments))
       trend[Math.max(0, seg)] += n

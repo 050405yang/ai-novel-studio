@@ -1,11 +1,11 @@
 // P28：kimi-k3 生成 8 稿图标（SVG，透明背景）——并发 3 + 长超时
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = dirname(fileURLToPath(import.meta.url)) + '/..'
-const key = JSON.parse(readFileSync(join(homedir(), '.local', 'share', 'opencode', 'auth.json'), 'utf8'))['opencode-go'].key
+const key = process.env.ICON_GENERATOR_API_KEY
+if (!key) throw Error('此可选脚本会调用 OpenCode Go 生成图标并消耗额度，请明确配置 ICON_GENERATOR_API_KEY')
 const base = 'https://opencode.ai/zen/go/v1'
 const DIR = join(ROOT, 'resources', 'icon-sources', 'k3')
 
@@ -29,6 +29,7 @@ async function genIcon(index, direction) {
   const t0 = Date.now()
   try {
     const r = await fetch(base + '/chat/completions', {
+      redirect: 'error',
       method: 'POST',
       signal: ac.signal,
       headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },

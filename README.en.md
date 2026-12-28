@@ -2,7 +2,7 @@
 
 > [!WARNING]
 > **This personal derivative is still under development. Download with caution.**
-> This repository provides v1.1.4 candidate source code only. No installer has been released here. Back up your work and test with a fictional draft under a separate operating system account. The app may open or migrate data used by the original version.
+> This repository provides v1.1.5 candidate source code only. No installer has been released here. Back up your work and test with a fictional draft under a separate operating system account. The app may open or migrate data used by the original version.
 
 [050405yang](https://github.com/050405yang) independently maintains this derivative of [507513730/ai-novel-studio](https://github.com/507513730/ai-novel-studio), based on [revision 21f27d1](https://github.com/507513730/ai-novel-studio/tree/21f27d1f2f2c9e4dfeab1671ba038c1b5ec8419e). Credit belongs to the original authors and contributors. See [MIT](LICENSE), [NOTICE](NOTICE) and [third-party terms](THIRD_PARTY.md).
 

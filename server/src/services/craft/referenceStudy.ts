@@ -37,7 +37,18 @@ function countHan(text: string): number {
 function dialogueRatio(text: string): number {
   const overall = text.length
   if (!overall) return 0
-  const quoted = [...text.matchAll(/[“"「]([^”"」]*)[”"」]/g)].reduce((a, m) => a + m[1].length, 0)
+  // 按原先的非重叠规则计数，未闭合的引号不计入对话。
+  let quoted = 0
+  let start = -1
+  for (let i = 0; i < overall; i += 1) {
+    const ch = text[i]
+    if (start < 0) {
+      if (ch === '“' || ch === '"' || ch === '「') start = i + 1
+    } else if (ch === '”' || ch === '"' || ch === '」') {
+      quoted += i - start
+      start = -1
+    }
+  }
   return quoted / overall
 }
 
@@ -64,10 +75,11 @@ export function splitReferenceChapters(text: string): Array<{ title: string; bod
     buf = []
   }
   for (const line of lines) {
-    const m = /^\s*(?:#{1,3}\s*)?(第[0-9一二三四五六七八九十百零〇两]+[章节约]\s*[^\n]{0,40})\s*$/.exec(line)
-    if (m) {
+    const heading = line.trim().replace(/^#{1,3}/, '').trimStart()
+    const prefix = /^第[0-9一二三四五六七八九十百零〇两]+[章节约]/.exec(heading)
+    if (prefix && heading.slice(prefix[0].length).trimStart().length <= 40) {
       flush()
-      title = m[1].trim()
+      title = heading
       continue
     }
     buf.push(line)

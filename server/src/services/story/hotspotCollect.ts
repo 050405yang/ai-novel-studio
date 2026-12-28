@@ -87,14 +87,19 @@ export function parseMeme(json: any): Array<{ title?: unknown; url?: unknown; no
   }))
 }
 
-const PARSERS: Record<string, (json: any) => Array<{ title?: unknown; url?: unknown; note?: unknown; tags?: unknown }>> = {
-  baidu: parseBaiduHot, toutiao: parseToutiaoHot, zhihu: parseZhihuHot, bilibili: parseBilibiliHot,
-  tieba: parseTiebaHot, baike: parseBaike, meme: parseMeme
+type SeedParser = (json: unknown) => Array<{ title?: unknown; url?: unknown; note?: unknown; tags?: unknown }>
+const parsers = new Map<string, SeedParser>([
+  ['baidu', parseBaiduHot], ['toutiao', parseToutiaoHot], ['zhihu', parseZhihuHot],
+  ['bilibili', parseBilibiliHot], ['tieba', parseTiebaHot], ['baike', parseBaike], ['meme', parseMeme]
+])
+
+function sourceInfo(source: string): SourceInfo | undefined {
+  return parsers.has(source) && Object.hasOwn(HOTSPOT_SOURCES, source) ? HOTSPOT_SOURCES[source] : undefined
 }
 
 /** 白名单端点的最终 URL（keyword 源拼 encodeURIComponent）。 */
 export function sourceUrl(source: string, keyword = ''): string {
-  const info = HOTSPOT_SOURCES[source]
+  const info = sourceInfo(source)
   if (!info) return ''
   return info.kind === 'query' ? info.url + encodeURIComponent(String(keyword ?? '').trim()) : info.url
 }
@@ -110,8 +115,9 @@ type FetchLike = (url: string, init?: RequestInit) => Promise<{ ok: boolean; sta
 
 export async function fetchHotspotSeeds(opts: { source: string; keyword?: string; limit?: number; fetchImpl?: FetchLike }): Promise<FetchSeedsResult> {
   const { source, keyword = '', limit = 20 } = opts
-  const info = HOTSPOT_SOURCES[source]
-  if (!info) return { ok: false, code: 'HOTSPOT_SOURCE_UNKNOWN', seeds: [], report: `未知采集源「${oneLine(source, 40)}」；可用 ${Object.keys(HOTSPOT_SOURCES).join(' / ')}。` }
+  const info = sourceInfo(source)
+  const parse = parsers.get(source)
+  if (!info || !parse) return { ok: false, code: 'HOTSPOT_SOURCE_UNKNOWN', seeds: [], report: `未知采集源「${oneLine(source, 40)}」；可用 ${Object.keys(HOTSPOT_SOURCES).join(' / ')}。` }
   const kw = oneLine(keyword, 60)
   if (info.kind === 'query' && !kw) return { ok: false, code: 'HOTSPOT_KEYWORD_REQUIRED', seeds: [], report: `采集源「${info.label}」需要 keyword（检索关键词）。` }
   const asked = Number(limit)
@@ -119,14 +125,14 @@ export async function fetchHotspotSeeds(opts: { source: string; keyword?: string
   const doFetch: FetchLike = typeof opts.fetchImpl === 'function' ? opts.fetchImpl : (fetch as unknown as FetchLike)
   let res
   try {
-    res = await doFetch(sourceUrl(source, kw), { headers: { 'User-Agent': UA, Accept: 'application/json,text/plain,*/*' }, signal: AbortSignal.timeout(TIMEOUT_MS) })
+    res = await doFetch(sourceUrl(source, kw), { redirect: 'error', headers: { 'User-Agent': UA, Accept: 'application/json,text/plain,*/*' }, signal: AbortSignal.timeout(TIMEOUT_MS) })
   } catch (error) {
     return { ok: false, code: 'HOTSPOT_FETCH_FAILED', seeds: [], report: `联网采集失败（${info.label}）：${oneLine((error as Error)?.message ?? error, 160)}` }
   }
   if (!res || !res.ok) return { ok: false, code: 'HOTSPOT_FETCH_FAILED', seeds: [], report: `联网采集失败（${info.label}）：HTTP ${res?.status ?? '无响应'}` }
   let json: unknown
   try { json = await res.json() } catch { return { ok: false, code: 'HOTSPOT_FETCH_INVALID', seeds: [], report: `联网采集失败（${info.label}）：响应不是 JSON` } }
-  const seeds = PARSERS[source](json).map((s) => ({
+  const seeds = parse(json).map((s) => ({
     title: oneLine(s.title, HOTSPOT_TITLE_MAX),
     url: httpUrl(s.url),
     note: oneLine(s.note, NOTE_MAX),
@@ -140,7 +146,7 @@ export function localToday(now = new Date()): string {
 }
 
 export function seedsToCards(seeds: unknown, opts: { source: string; keyword?: string; date?: string; category?: string } = { source: '' }): Array<Record<string, unknown>> {
-  const info = HOTSPOT_SOURCES[opts.source]
+  const info = sourceInfo(opts.source)
   if (!info) return []
   const cat = HOTSPOT_CATEGORIES.includes(opts.category ?? '') ? String(opts.category) : info.category
   const day = isHotspotDate(opts.date) ? opts.date : localToday()

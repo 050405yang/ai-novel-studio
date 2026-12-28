@@ -12,6 +12,32 @@ import {
 } from '../server/src/services/story/hotspotCollect'
 
 describe('story/hotspot-collect', () => {
+  it('仅白名单来源可以发出请求并选择解析器', async () => {
+    let requested = false
+    const fetchImpl = async () => {
+      requested = true
+      return { ok: true, json: async () => ({}) }
+    }
+    for (const source of ['constructor', 'toString', '__proto__', 'unknown']) {
+      expect(sourceUrl(source)).toBe('')
+      expect(seedsToCards([{ title: '样本' }], { source })).toEqual([])
+      expect((await fetchHotspotSeeds({ source, fetchImpl })).code).toBe('HOTSPOT_SOURCE_UNKNOWN')
+    }
+    expect(requested).toBe(false)
+  })
+
+  it('采集只连接预设地址，禁止跟随重定向', async () => {
+    let target = ''
+    let redirect: RequestRedirect | undefined
+    await fetchHotspotSeeds({ source: 'baidu', fetchImpl: async (url, init) => {
+      target = url
+      redirect = init?.redirect
+      return { ok: true, json: async () => ({}) }
+    } })
+    expect(target).toBe(HOTSPOT_SOURCES.baidu.url)
+    expect(redirect).toBe('error')
+  })
+
   it('sourceUrl 只认白名单；query 源需要 keyword；未知源返回空', () => {
     expect(sourceUrl('baidu')).toContain('top.baidu.com')
     expect(sourceUrl('baike', '李白')).toBe(`${HOTSPOT_SOURCES.baike.url}%E6%9D%8E%E7%99%BD`)
