@@ -1,0 +1,26 @@
+/* CP-1227 practice-scratch.css —— 只作用于 .practice-scratch，不影响现有练习卡样式 */
+.practice-scratch { display: grid; gap: 8px; min-width: 0; margin: 12px 0 4px; padding: 10px 12px; border: 1px dashed var(--border-hover); border-radius: var(--radius); background: color-mix(in srgb, var(--bg-card) 70%, var(--bg-panel)); }
+.practice-scratch-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.practice-scratch-head strong { font-size: 13px; font-weight: 600; color: var(--text); }
+.practice-scratch-badge { font-size: 11px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-faint); white-space: nowrap; }
+.practice-scratch-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 0; }
+.practice-scratch-field { display: grid; gap: 4px; min-width: 0; font-size: 12px; color: var(--text-dim); }
+.practice-scratch-field textarea { width: 100%; min-width: 0; box-sizing: border-box; resize: vertical; min-height: 56px; padding: 6px 8px; font-size: 13px; line-height: 1.6; border-radius: 8px; background: var(--bg-input); color: var(--text); border: 1px solid var(--border); overflow-wrap: anywhere; }
+.practice-scratch-field textarea::placeholder { color: var(--text-faint); }
+.practice-scratch-compare { font-size: 12px; line-height: 1.6; color: var(--text-dim); overflow-wrap: anywhere; }
+.practice-scratch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.practice-scratch-actions button { font-size: 12px; }
+.practice-scratch-count { margin-left: auto; font-size: 11px; color: var(--text-faint); white-space: nowrap; }
+.practice-scratch-note { margin: 0; font-size: 11px; line-height: 1.65; color: var(--text-faint); overflow-wrap: anywhere; }
+.practice-scratch-note strong { color: var(--text-dim); font-weight: 600; }
+.practice-scratch :is(button, textarea):focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+.practice-scratch button:disabled, .practice-scratch textarea:disabled { opacity: 0.55; cursor: not-allowed; }
+.practice-scratch button.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); }
+@container (max-width: 420px) {
+  .practice-scratch-fields { grid-template-columns: 1fr; }
+  .practice-scratch-count { margin-left: 0; flex-basis: 100%; }
+}
+@media (max-width: 520px) {
+  .practice-scratch-fields { grid-template-columns: 1fr; }
+  .practice-scratch { padding: 8px 10px; }
+}

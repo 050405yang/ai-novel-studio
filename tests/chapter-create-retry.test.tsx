@@ -1,0 +1,162 @@
+// @vitest-environment jsdom
+import { act, waitFor } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { A, B, api, mount } from './fixtures/chapterWorkspace'
+
+const C = { id: 33, title: '新篇', status: 'planned' }
+const D = { ...C, id: 44 }
+const create = (app: ReturnType<typeof mount>, title?: string) => act(async () => { app.s.openNewChapter(title) })
+const body = (i: number) => api.chapterCreate.mock.calls[i][1]
+
+function deferred<T>() {
+  let resolve!: (value: T) => void
+  const promise = new Promise<T>(done => { resolve = done })
+  return { promise, resolve }
+}
+
+describe('工作台新建章节的重试与确认', () => {
+  it('落库后回包丢失，列表变化仍按原题和原编号重试；之后同名另建有独立编号', async () => {
+    const app = mount()
+    await app.waitForContent(A.id)
+    api.prompt.mockImplementation(async ({ defaultValue }) => defaultValue)
+    api.chapterCreate.mockRejectedValueOnce(new TypeError('连接中断')).mockResolvedValueOnce({ id: C.id, replayed: true })
+      .mockResolvedValueOnce({ id: D.id })
+    await create(app, '第3章')
+    expect(app.s.feedback.actionError).toContain('未确认')
+    expect(app.s.selectedChapter).toBe(A.id)
+    await app.refresh([A, B, C])
+    await create(app, '第4章')
+    await app.waitForContent(C.id)
+    expect(body(0)).toEqual({ title: '第3章', operationId: expect.any(String) })
+    expect(body(1)).toEqual(body(0))
+    api.chapters.mockResolvedValue({ chapters: [A, B, C, D] })
+    await create(app, '第3章')
+    await app.waitForContent(D.id)
+    expect(body(2).title).toBe('第3章')
+    expect(body(2).operationId).not.toBe(body(1).operationId)
+  })
+
+  it.each([null, {}, { id: 0 }, { id: 1.2 }, { id: '33' }])('无效回执 %j 不能导航或冒充成功，保留原编号', async receipt => {
+    const app = mount()
+    await app.waitForContent(A.id)
+    api.chapterCreate.mockResolvedValueOnce(receipt)
+    await create(app)
+    expect(app.s.selectedChapter).toBe(A.id)
+    expect(app.s.feedback.actionError).toContain('未确认')
+    expect(app.s.feedback.actionMsg).toBeNull()
+    api.chapters.mockResolvedValue({ chapters: [A, B, C] })
+    await create(app)
+    await app.waitForContent(C.id)
+    expect(body(1)).toEqual(body(0))
+  })
+
+  it('超时后改题、明确拒绝后同题重建，以及切章再返回，均不复用失效编号', async () => {
+    const app = mount()
+    await app.waitForContent(A.id)
+    api.prompt.mockResolvedValueOnce('原题').mockResolvedValue(' 重写 ')
+    api.chapterCreate.mockRejectedValueOnce(new DOMException('超时', 'TimeoutError'))
+      .mockRejectedValueOnce(Object.assign(Error('请求被拒绝'), { status: 409 }))
+      .mockRejectedValueOnce(Error('断开'))
+    await create(app)
+    await create(app)
+    expect(app.s.feedback.actionError).toContain('新建章节失败')
+    await create(app)
+    await app.select(B.id)
+    await app.waitForContent(B.id)
+    await app.select(A.id)
+    await app.waitForContent(A.id)
+    api.chapters.mockResolvedValue({ chapters: [A, B, C] })
+    await create(app)
+    await app.waitForContent(C.id)
+    expect([0, 1, 2, 3].map(i => body(i).title)).toEqual(['原题', '重写', '重写', '重写'])
+    expect(new Set([0, 1, 2, 3].map(i => body(i).operationId)).size).toBe(4)
+  })
+
+  it('空书首章留空自动编号，详情未返回时不报已打开，空正文合法', async () => {
+    api.chapters.mockResolvedValue({ chapters: [] })
+    const app = mount()
+    await waitFor(() => expect(app.s.createBlocked).toBe(false))
+    api.prompt.mockResolvedValue('   ')
+    const pending = deferred<unknown>()
+    api.chapterDetail.mockReturnValueOnce(pending.promise)
+    api.chapters.mockResolvedValue({ chapters: [C] })
+    await create(app)
+    expect(body(0).title).toBe('第一章')
+    await waitFor(() => expect(api.chapterDetail).toHaveBeenCalledWith(123, C.id))
+    expect(app.s.feedback.actionMsg).toBeNull()
+    await act(async () => { pending.resolve({ chapter: { id: C.id, content: '' } }) })
+    await waitFor(() => expect(app.s.feedback.actionMsg).toBe('已创建并打开新章'))
+    expect(app.s.content).toBe('')
+    expect(api.chapterDetail).toHaveBeenCalledTimes(1)
+  })
+
+  it('刷新成功却没有目标时保留原稿与焦点，重试只读取列表，不再创建', async () => {
+    const app = mount()
+    await app.waitForContent(A.id)
+    await create(app)
+    expect(app.s.selectedChapter).toBe(A.id)
+    expect(app.s.content).toBe('正文11')
+    expect(app.s.feedback.actionMsg).toBeNull()
+    expect(app.s.feedback.actionError).toContain('章节已创建')
+    expect(api.chapterDetail).toHaveBeenCalledTimes(1)
+    api.chapters.mockResolvedValue({ chapters: [A, B, C] })
+    await create(app)
+    await app.waitForContent(C.id)
+    expect(api.chapterCreate).toHaveBeenCalledTimes(1)
+    expect(app.s.feedback.actionMsg).toBe('已创建并打开新章')
+  })
+
+  it.each([{}, { id: B.id, content: '其他章' }, { id: C.id }, { id: C.id, content: null }])(
+    '异常详情 %j 不覆盖内容或冒充空章，不发成功提示', async chapter => {
+      const app = mount()
+      await app.waitForContent(A.id)
+      api.chapters.mockResolvedValue({ chapters: [A, B, C] })
+      api.chapterDetail.mockResolvedValueOnce({ chapter })
+      await create(app)
+      await waitFor(() => expect(app.s.contentError).toBeTruthy())
+      expect(app.s.selectedChapter).toBe(C.id)
+      expect(app.s.feedback.actionMsg).toBeNull()
+      expect(app.s.content).toBe('')
+      expect(app.s.savedContentRef.current).toBe('')
+      await app.select(C.id)
+      await app.waitForContent(C.id)
+      expect(app.s.feedback.actionMsg).toBeNull()
+    })
+
+  it('用户在创建等待中先发起切章，即使保存未完成，也以用户选择为准', async () => {
+    const app = mount()
+    await app.waitForContent(A.id)
+    const pending = deferred<{ id: number }>()
+    const saving = deferred<object>()
+    api.chapterCreate.mockReturnValueOnce(pending.promise)
+    api.chapterPatch.mockReturnValueOnce(saving.promise)
+    await create(app)
+    act(() => { app.s.setContent('补写的正文'); app.s.dirtyRef.current = true })
+    await act(async () => { void app.s.selectChapter(B.id) })
+    expect(api.chapterPatch).toHaveBeenCalledTimes(1)
+    api.chapters.mockResolvedValue({ chapters: [A, B, C] })
+    await act(async () => { pending.resolve({ id: C.id }) })
+    await act(async () => { saving.resolve({ ok: true }) })
+    await app.waitForContent(B.id)
+    expect(app.s.feedback.actionMsg).toBeNull()
+    expect(api.chapterDetail).not.toHaveBeenCalledWith(123, C.id)
+  })
+
+  it('详情迟到前切章，旧结果不覆盖新章，也不在稍后返回时补报成功', async () => {
+    const app = mount()
+    await app.waitForContent(A.id)
+    api.chapters.mockResolvedValue({ chapters: [A, B, C] })
+    const pending = deferred<unknown>()
+    api.chapterDetail.mockReturnValueOnce(pending.promise)
+    await create(app)
+    await waitFor(() => expect(app.s.selectedChapter).toBe(C.id))
+    expect(app.s.feedback.actionMsg).toBeNull()
+    await app.select(B.id)
+    await app.waitForContent(B.id)
+    await act(async () => { pending.resolve({ chapter: { id: C.id, content: '过期' } }) })
+    expect(app.s.content).toBe('正文22')
+    await app.select(C.id)
+    await app.waitForContent(C.id)
+    expect(app.s.feedback.actionMsg).toBeNull()
+  })
+})

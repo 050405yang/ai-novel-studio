@@ -1,0 +1,94 @@
+/* 书级对话始终在助手底部，保留写作、检查、版本三个原有页签。 */
+.workspace-chat {
+  flex: none;
+  min-width: 0;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+}
+.workspace-chat summary {
+  padding: 11px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.workspace-chat-body {
+  height: clamp(148px, 38vh, 340px);
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+/* 一个容器决定按钮、分栏和键盘交互。常驻面板沿用原来的 flex 尺寸。 */
+.workspace-backdrop { --workspace-layout: wide; }
+.workspace-side { display: contents; }
+.chapter-toolbar-actions button.workspace-mobile-tools { display: none; }
+.chapter-toolbar-actions { min-width: 0; max-width: 100%; }
+.chapter-toolbar-title > button {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.chapter-toolbar-meta { flex-wrap: wrap; row-gap: 2px; }
+.chapter-toolbar-meta span, .workspace-resource .list-item, .chapter-toolbar-title [role="alert"] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.chapter-toolbar-title input { min-width: 0; max-width: 100%; }
+.chapter-workspace .statusbar span { white-space: normal; overflow-wrap: anywhere; }
+
+@container (width <= 1080px) {
+  .workspace-backdrop { --workspace-layout: split; }
+  .workspace-side[data-side="chapters"] { display: none; }
+  .chapter-toolbar-actions button[data-open-side="chapters"] { display: inline-flex; }
+  .workspace-assistant { width: clamp(268px, 36%, 326px); }
+  .chapter-toolbar { padding: 8px 12px; gap: 8px; }
+  .chapter-editor-surface .cm-content { padding-inline: 18px; }
+  .chapter-workspace .statusbar { padding-inline: 12px; gap: 4px 10px; }
+}
+
+@container (width < 700px) {
+  .workspace-backdrop { --workspace-layout: compact; }
+  .workspace-side[data-side="assistant"] { display: none; }
+  .chapter-toolbar-actions button[data-open-side="assistant"] { display: inline-flex; }
+  .chapter-toolbar { padding: 8px 10px; gap: 6px; }
+  .chapter-toolbar-actions button, .chapter-toolbar-actions summary { padding: 4px 7px; }
+  .chapter-editor-surface .cm-content { padding-inline: 16px; }
+}
+
+/* 只有真正覆盖正文时才显示遮罩，弹层内保留独立滚动和可见的关闭入口。 */
+.chapter-workspace[data-panel] .workspace-backdrop {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background: var(--overlay);
+}
+.workspace-side[role="dialog"] {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 36;
+  width: min(298px, 92%);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-lg);
+}
+.workspace-side[role="dialog"][data-side="assistant"] {
+  left: auto;
+  right: 0;
+  width: min(360px, 94%);
+}
+.workspace-side[role="dialog"] > :is(.workspace-assistant, .workspace-resource) {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+.workspace-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.workspace-drawer-close { min-height: 32px; }

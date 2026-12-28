@@ -1,0 +1,129 @@
+/* CP-1506 版本历史查找：全部选择器在 .vh-* 命名空间内，不覆盖工作台全局样式。 */
+.vh-panel,
+.vh-panel * {
+  box-sizing: border-box;
+}
+
+.vh-panel {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.vh-head {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vh-list {
+  min-width: 0;
+}
+
+.vh-card {
+  min-width: 0;
+}
+
+.vh-card__head > * {
+  min-width: 0;
+}
+
+.vh-meta {
+  overflow-wrap: anywhere;
+}
+
+.vh-preview {
+  max-width: 100%;
+}
+
+.vh-actions {
+  flex-wrap: wrap;
+}
+
+.vh-search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.vh-search__label {
+  color: var(--text-muted, #666666);
+  font-size: 12px;
+  line-height: 1.4;
+  flex: 0 0 auto;
+}
+
+.vh-search__input {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--border, #cccccc);
+  border-radius: 6px;
+  background: var(--bg-panel, #ffffff);
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.vh-search__input:focus-visible {
+  outline: 2px solid var(--accent-bright, #2f6feb);
+  outline-offset: 1px;
+}
+
+.vh-search__clear {
+  flex: 0 0 auto;
+}
+
+.vh-search__clear:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vh-search__count {
+  flex: 0 0 auto;
+  color: var(--text-muted, #666666);
+  white-space: nowrap;
+}
+
+.vh-search__empty {
+  margin: 8px 0 0;
+  color: var(--text-muted, #666666);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.vh-search__input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+@container (max-width: 360px) {
+  .vh-search__input {
+    flex-basis: 100%;
+  }
+
+  .vh-search__count {
+    flex-basis: 100%;
+    white-space: normal;
+  }
+
+  .vh-search__clear {
+    flex: 1 1 auto;
+  }
+
+  .vh-card__head > .vh-meta {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .vh-search__input {
+    flex-basis: 100%;
+  }
+
+  .vh-search__count {
+    flex-basis: 100%;
+    white-space: normal;
+  }
+}

@@ -1,0 +1,74 @@
+AI-Novel-Studio
+Copyright (c) 2026 ai-novel-studio
+Licensed under the MIT License (see LICENSE).
+
+This distribution includes algorithms ported (re-implemented in TypeScript) from
+the DSH 写作台 plugin "dsh-novel-suite" v0.9.0, licensed under the MIT License:
+
+  dsh-novel-suite v0.9.0 — MIT License
+  Source: DSH 写作台 (DeepSeek Harness plugin), distributed by the project owner.
+  Note: the upstream source tree shipped no separate LICENSE file; the license is
+  declared as "MIT" in its package.json. The copyright holder could not be
+  determined from the available source; attribution is kept to the project name.
+
+Ported modules (originals under dsh-novel-suite/modules/):
+  - chronicle/{parse,timeline}.mjs          -> server/src/services/consistency/{parse,timeline}.ts
+  - craft/text.mjs (splitSentences, charCount, splitParagraphs, extractQuotes,
+    attributeSpeakers, topGrams)             -> server/src/services/consistency/relation/craftText.ts
+  - lore/{term,diff,brief,rank,analyze}.mjs  -> server/src/services/consistency/lore*.ts
+  - relation/{alias,cooccur,attitude,analyze}.mjs -> server/src/services/consistency/relation*.ts
+  - arc/threads.mjs                          -> server/src/services/consistency/foreshadow.ts
+  - quality/gate.mjs, pipeline.mjs           -> server/src/services/consistency/gate.ts
+  - dialogue/{turns,voices,manner,analyze}.mjs -> server/src/services/consistency/dialogue*.ts
+  - arc/{series,strand,tension,voice}.mjs    -> server/src/services/consistency/arc/*.ts
+  - style/{metrics,flavor,devices,analyze,deslop}.mjs -> server/src/services/consistency/style*.ts
+  - story/{shared,lexicon,hotspot}.mjs       -> server/src/services/story/*.ts
+
+Design ideas (not code) were also referenced from:
+  - rubenwalther/dialogue-attribution (MIT) — dialogue segmentation/attribution structure
+  - oh-story-claudecode (MIT) — anti-AI rewriting playbook ideas
+  - webnovel-writer — strand weave / urgency weighting ideas
+
+MIT License text (applies to the above upstream works):
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+
+Independent personal modifications by 050405yang, 2026 (MIT).
+Based on AI-Novel-Studio by 507513730 and upstream contributors.
+Upstream project  https://github.com/507513730/ai-novel-studio
+Upstream revision  21f27d1f2f2c9e4dfeab1671ba038c1b5ec8419e
+See LICENSE for the original copyright and permission notice.
+
+Bundled web fonts are under the SIL Open Font License 1.1.
+noto-sans-sc-400.woff2 via @fontsource/noto-sans-sc 5.3.0  licenses/noto-sans-sc-OFL.txt
+noto-serif-sc-400.woff2 via @fontsource/noto-serif-sc 5.3.0  licenses/noto-serif-sc-OFL.txt
+lxgw-wenkai-500.woff2 via @fontsource/lxgw-wenkai 5.3.0  licenses/lxgw-wenkai-OFL.txt
+Other dependencies retain their respective licenses. See THIRD_PARTY.md.
+
+Writing craft references and contributions
+
+  chinese-novelist-skill — Copyright (c) 2026 PenglongHuang
+  https://github.com/PenglongHuang/chinese-novelist-skill/tree/2d37dee8d548c1ccc34e16eed3aa26ffe531e5ef
+  MIT (see licenses/chinese-novelist-skill-MIT.txt)
+  dsh-novel-suite and novel-suite-craft v0.9.0 — MIT as recorded at migration.
+  Additional adaptations include server/src/services/director/structuralCheck.ts
+  and the writing guidance in server/src/skills/library.ts.
+  Design references also include oh-story-claudecode (Copyright (c) 2025-2026
+  oh-story-claudecode) and dialogue-attribution (Copyright (c) 2026 Ruben Walther).

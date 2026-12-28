@@ -1,0 +1,11 @@
+name: 功能建议
+description: 用虚构例子说明你的写作流程和困难。
+title: "[建议] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 你想完成什么，遇到了什么困难
+      description: 请勿附上真实稿件、个人信息、备份或密钥。
+    validations:
+      required: true

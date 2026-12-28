@@ -1,0 +1,217 @@
+/* CP-1402 候选对比面板：所有选择器都在 .cp-candidates 命名空间下，可独立引入。 */
+.cp-candidates,
+.cp-candidates * {
+  box-sizing: border-box;
+}
+
+.cp-candidates {
+  background: var(--bg-card, #ffffff);
+  color: var(--text, inherit);
+  border-radius: var(--radius-m, 8px);
+  padding: 12px;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.cp-candidates__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.cp-candidates__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.cp-candidates__title svg {
+  color: var(--accent-bright, #2f6feb);
+  flex: 0 0 auto;
+}
+
+.cp-candidates__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cp-candidates__close:hover {
+  border-color: var(--border, #dcdcdc);
+  background: var(--bg-panel, #f4f4f4);
+}
+
+.cp-candidates__note {
+  margin: 0 0 8px;
+  color: var(--text-muted, #666666);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.cp-candidates__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.cp-candidates__card {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border, #dcdcdc);
+  border-radius: var(--radius-m, 8px);
+  background: var(--bg-panel, #f7f7f7);
+}
+
+.cp-candidates__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+  min-width: 0;
+}
+
+.cp-candidates__meta {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.cp-candidates__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cp-candidates__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 1px solid var(--border, #cccccc);
+  border-radius: 6px;
+  background: var(--bg-card, #ffffff);
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.cp-candidates__btn:hover:not(:disabled) {
+  border-color: var(--accent-bright, #2f6feb);
+}
+
+.cp-candidates__adopt {
+  border-color: var(--accent-bright, #2f6feb);
+}
+
+.cp-candidates__btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cp-candidates__btn:focus-visible,
+.cp-candidates__close:focus-visible {
+  outline: 2px solid var(--accent-bright, #2f6feb);
+  outline-offset: 2px;
+}
+
+.cp-candidates__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid var(--border, #dcdcdc);
+  border-radius: 6px;
+  background: var(--bg-card, #ffffff);
+}
+
+.cp-candidates__block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cp-candidates__label {
+  color: var(--text-muted, #666666);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.cp-candidates__excerpt,
+.cp-candidates__full {
+  min-width: 0;
+  color: var(--text-muted, #555555);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.cp-candidates__excerpt {
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.cp-candidates__full {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.cp-candidates__empty {
+  color: var(--text-muted, #666666);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 2px 0;
+}
+
+@container (max-width: 360px) {
+  .cp-candidates__card-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cp-candidates__actions {
+    width: 100%;
+  }
+
+  .cp-candidates__btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .cp-candidates__list {
+    max-height: 60vh;
+  }
+}

@@ -1,0 +1,115 @@
+.settle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.settle h2,
+.settle h3,
+.settle p {
+  margin: 0;
+}
+.settle-stack,
+.settle-row {
+  display: flex;
+  min-width: 0;
+  gap: 10px;
+}
+.settle-stack {
+  flex-direction: column;
+}
+.settle-row {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.settle-row > * {
+  max-width: 100%;
+}
+.settle-panel {
+  margin-top: 16px;
+  font-size: var(--fs-13);
+  line-height: 1.65;
+}
+.settle-filters {
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.settle-filters select {
+  max-width: min(100%, 19em);
+}
+.settle-chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 6px;
+  max-height: 176px;
+  overflow-y: auto;
+  padding: 3px;
+}
+.settle-choice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 6px 9px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.settle input[type='checkbox'] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.settle-choice:has(:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.settle-choice:has(:disabled) {
+  cursor: default;
+}
+.settle-cost,
+.settle-progress,
+.settle-card,
+.settle-comparison > div {
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.settle-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hover);
+}
+.settle-cost,
+.settle-progress,
+.settle-comparison > .settle-after {
+  background: var(--accent-soft);
+}
+.settle progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.settle summary {
+  cursor: pointer;
+}
+.settle-evidence {
+  padding-left: 12px;
+  border-left: 3px solid var(--border-strong);
+}
+.settle-text {
+  white-space: pre-wrap;
+  user-select: text;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.settle-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.settle-comparison > div {
+  background: var(--bg-panel);
+  min-width: 0;
+}

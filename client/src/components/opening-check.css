@@ -1,0 +1,37 @@
+.opening-check {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.opening-check legend { font-weight: 600; }
+.opening-check p { margin: 0; color: var(--text-dim); line-height: 1.6; }
+.opening-check p.opening-check-question { color: var(--text); }
+.opening-check-row, .opening-check-chapters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.opening-check-range { min-width: 0; }
+.opening-check-range > :not(summary) { margin-top: 8px; }
+.opening-check-range input[type=search] { width: 100%; min-width: 0; }
+.opening-check-range summary, .opening-check-metrics summary { cursor: pointer; padding: 4px 0; }
+.opening-check-action { color: var(--accent); margin-left: 8px; }
+.opening-check-chapters { overflow-y: auto; max-height: 13rem; }
+.opening-check label { display: inline-flex; min-width: 0; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+.opening-check label input { flex: none; margin: 0; width: 15px; height: 15px; accent-color: var(--accent); }
+.opening-check label:has(input[type=radio]), .opening-check-chapter {
+  background: var(--bg-panel);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.opening-check label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.opening-check label:has(input:disabled) { cursor: not-allowed; color: var(--text-dim); }
+.opening-check :focus-visible, .opening-check-metrics summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .opening-check { padding: 8px; }
+  .opening-check-row { gap: 6px; }
+}

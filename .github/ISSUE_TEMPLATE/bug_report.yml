@@ -1,0 +1,19 @@
+name: 问题反馈
+description: 请只用虚构数据复现，安全问题请通过私密渠道报告。
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: 请勿粘贴作品、数据库、密钥或原始日志。安全问题请[私密报告](https://github.com/050405yang/ai-novel-studio/security/advisories/new)。
+  - type: input
+    id: version
+    attributes:
+      label: 提交号与操作系统
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 用虚构数据复现的步骤、预期与实际结果
+    validations:
+      required: true

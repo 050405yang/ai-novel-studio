@@ -1,0 +1,3290 @@
+{
+  "generatedAt": "2026-12-20",
+  "source": "dsh-novel-suite v0.9.0 modules (MIT)",
+  "cases": [
+    {
+      "module": "timeline",
+      "fn": "buildTimeline",
+      "input": {
+        "chapters": [
+          {
+            "number": 1,
+            "title": "开篇",
+            "text": "三日后动手。三月初七，他到了青云山。又过了三天。三月初十夜里，山门起火。"
+          },
+          {
+            "number": 2,
+            "title": "第二",
+            "text": "一个月后，深秋的风吹过山门。他年方十六。"
+          }
+        ],
+        "characters": [
+          {
+            "name": "林凡",
+            "age": 16,
+            "chapter": 1
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "mode": "check",
+        "chapters": 2,
+        "marks": 7,
+        "span": {
+          "minutes": 51840,
+          "text": "1 月 6 天"
+        },
+        "coverage": {
+          "marked": 2,
+          "total": 2,
+          "ratio": 1
+        },
+        "timeline": [
+          {
+            "chapter": 1,
+            "title": "开篇",
+            "startMin": 0,
+            "endMin": 8640,
+            "from": {
+              "year": 1,
+              "month": 3,
+              "day": 4
+            },
+            "to": {
+              "year": 1,
+              "month": 3,
+              "day": 10
+            },
+            "label": "3 月 4 日 → 3 月 10 日",
+            "marks": 5,
+            "flashback": false
+          },
+          {
+            "chapter": 2,
+            "title": "第二",
+            "startMin": 8640,
+            "endMin": 51840,
+            "from": {
+              "year": 1,
+              "month": 3,
+              "day": 10
+            },
+            "to": {
+              "year": 1,
+              "month": 4,
+              "day": 10
+            },
+            "label": "3 月 10 日 → 4 月 10 日",
+            "marks": 2,
+            "flashback": false
+          }
+        ],
+        "conflicts": [
+          {
+            "code": "SEASON",
+            "level": "warn",
+            "chapter": 2,
+            "detail": "正文写「深秋」（约 10 月），推算此时是 4 月，差 6 个月",
+            "sentence": "一个月后，深秋的风吹过山门。"
+          }
+        ],
+        "deadlines": [],
+        "ages": [],
+        "flashbacks": 0,
+        "calendar": {
+          "year": 1,
+          "month": 3,
+          "day": 4
+        },
+        "report": "时间线一致性（2 章 / 7 个时间标记，跨度 1 月 6 天）\n时间标记覆盖：2/2 章（100%）\n判定：无硬伤 / 1 条告警 / 0 条提示\n历法基准：第 1 章 ≈ 1 年 3 月 4 日（360 日/年；未给 era 时为虚拟纪年，只看相对先后）\n  ! 第 2 章 SEASON：正文写「深秋」（约 10 月），推算此时是 4 月，差 6 个月\n      出处：一个月后，深秋的风吹过山门。"
+      }
+    },
+    {
+      "module": "timeline",
+      "fn": "buildTimeline",
+      "input": {
+        "chapters": [
+          {
+            "number": 1,
+            "text": "腊月廿三，三更天，他年方十八。"
+          },
+          {
+            "number": 2,
+            "text": "翌日清晨，雪停了。"
+          }
+        ],
+        "mode": "scan"
+      },
+      "expected": {
+        "ok": true,
+        "mode": "scan",
+        "chapters": 2,
+        "marks": 4,
+        "span": {
+          "minutes": 1440,
+          "text": "1 天"
+        },
+        "coverage": {
+          "marked": 2,
+          "total": 2,
+          "ratio": 1
+        },
+        "timeline": [
+          {
+            "chapter": 1,
+            "title": "",
+            "startMin": 0,
+            "endMin": 0,
+            "from": {
+              "year": 1,
+              "month": 12,
+              "day": 23
+            },
+            "to": {
+              "year": 1,
+              "month": 12,
+              "day": 23
+            },
+            "label": "12 月 23 日 → 12 月 23 日",
+            "marks": 2,
+            "flashback": false
+          },
+          {
+            "chapter": 2,
+            "title": "",
+            "startMin": 0,
+            "endMin": 1440,
+            "from": {
+              "year": 1,
+              "month": 12,
+              "day": 23
+            },
+            "to": {
+              "year": 1,
+              "month": 12,
+              "day": 24
+            },
+            "label": "12 月 23 日 → 12 月 24 日",
+            "marks": 2,
+            "flashback": false
+          }
+        ],
+        "conflicts": [],
+        "deadlines": [],
+        "ages": [],
+        "flashbacks": 0,
+        "calendar": {
+          "year": 1,
+          "month": 12,
+          "day": 23
+        },
+        "report": "时间线抽取（2 章 / 4 个时间标记，跨度 1 天）\n时间标记覆盖：2/2 章（100%）\n模式：只抽取不判定（要判冲突请把 mode 改成 check）\n历法基准：第 1 章 ≈ 1 年 12 月 23 日（360 日/年；未给 era 时为虚拟纪年，只看相对先后）"
+      }
+    },
+    {
+      "module": "lore",
+      "fn": "analyzeLore",
+      "input": {
+        "chapters": [
+          {
+            "number": 1,
+            "text": "青云门立于天南。掌门林昭收了两个弟子。青云宗的规矩森严。\n\n「所谓筑基境，乃修行之始。」林昭说，「踏入筑基境后，方可修习青云诀。」"
+          },
+          {
+            "number": 2,
+            "text": "林昭已是金丹期。筑基境之上是金丹期。\n\n林昭看着玄天宗的山门，心想这玄天宗倒也有些气派。"
+          },
+          {
+            "number": 3,
+            "text": "玄天宗的宗主很年轻。\n\n「金丹期在这玄天宗也算强者。」"
+          }
+        ],
+        "mode": "all"
+      },
+      "expected": {
+        "ok": true,
+        "mode": "all",
+        "chapters": 3,
+        "chars": 136,
+        "terms": [
+          {
+            "term": "玄天宗",
+            "kind": "sect",
+            "count": 4,
+            "firstChapter": 2,
+            "canonical": "玄天宗"
+          },
+          {
+            "term": "金丹",
+            "kind": "art",
+            "count": 3,
+            "firstChapter": 2,
+            "canonical": "金丹"
+          },
+          {
+            "term": "金丹期",
+            "kind": "rank",
+            "count": 3,
+            "firstChapter": 2,
+            "canonical": "金丹期"
+          },
+          {
+            "term": "筑基境",
+            "kind": "rank",
+            "count": 3,
+            "firstChapter": 1,
+            "canonical": "筑基境"
+          },
+          {
+            "term": "气派",
+            "kind": "sect",
+            "count": 1,
+            "firstChapter": 2,
+            "canonical": "气派"
+          },
+          {
+            "term": "青云诀",
+            "kind": "art",
+            "count": 1,
+            "firstChapter": 1,
+            "canonical": "青云诀"
+          },
+          {
+            "term": "青云门",
+            "kind": "sect",
+            "count": 1,
+            "firstChapter": 1,
+            "canonical": "青云门"
+          },
+          {
+            "term": "青云宗",
+            "kind": "sect",
+            "count": 1,
+            "firstChapter": 1,
+            "canonical": "青云宗"
+          },
+          {
+            "term": "山门",
+            "kind": "sect",
+            "count": 1,
+            "firstChapter": 2,
+            "canonical": "山门"
+          },
+          {
+            "term": "习青云诀",
+            "kind": "art",
+            "count": 1,
+            "firstChapter": 1,
+            "canonical": "习青云诀"
+          },
+          {
+            "term": "修习青云诀",
+            "kind": "art",
+            "count": 1,
+            "firstChapter": 1,
+            "canonical": "修习青云诀"
+          }
+        ],
+        "groups": [],
+        "suspects": [],
+        "ladder": [
+          {
+            "term": "金丹期",
+            "level": 2,
+            "firstChapter": 2,
+            "count": 3
+          },
+          {
+            "term": "筑基境",
+            "level": 1,
+            "firstChapter": 1,
+            "count": 3
+          }
+        ],
+        "rankEdges": [
+          {
+            "higher": "金丹期",
+            "lower": "筑基境",
+            "chapter": 2,
+            "sentence": "筑基境之上是金丹期。",
+            "how": "之上是"
+          }
+        ],
+        "rankConflicts": [],
+        "jumps": [
+          {
+            "from": "筑基境",
+            "to": "金丹期",
+            "gap": 1,
+            "message": "「筑基境」首次出现在第 1 章，「金丹期」第 2 章——只隔 1 章，读者会觉得升级没过程"
+          }
+        ],
+        "brief": {
+          "stats": {
+            "terms": 3,
+            "documented": 1,
+            "late": 0,
+            "never": 2
+          },
+          "rows": [
+            {
+              "term": "玄天宗",
+              "count": 4,
+              "declared": false,
+              "firstChapter": 2,
+              "firstSentence": "林昭看着玄天宗的山门，心想这玄天宗倒也有些气派。",
+              "explainChapter": null,
+              "explainSentence": null,
+              "lag": null,
+              "status": "never"
+            },
+            {
+              "term": "金丹期",
+              "count": 3,
+              "declared": false,
+              "firstChapter": 2,
+              "firstSentence": "林昭已是金丹期。",
+              "explainChapter": null,
+              "explainSentence": null,
+              "lag": null,
+              "status": "never"
+            },
+            {
+              "term": "筑基境",
+              "count": 3,
+              "declared": false,
+              "firstChapter": 1,
+              "firstSentence": "「所谓筑基境，乃修行之始。",
+              "explainChapter": 1,
+              "explainSentence": "「所谓筑基境，乃修行之始。",
+              "lag": 0,
+              "status": "ok"
+            }
+          ],
+          "floods": [],
+          "lists": []
+        },
+        "report": "设定一致性（3 章 / 0.0 万字 / 4 个常用专名 / 0 组异写 / 2 级阶梯）\n\n专名异写：没有发现同一事物的多种写法。\n\n等级体系（按正文声明排）：金丹期 > 筑基境\n  · 抽到 1 条高下声明，没有互相矛盾\n  · 「筑基境」首次出现在第 1 章，「金丹期」第 2 章——只隔 1 章，读者会觉得升级没过程\n\n设定交代：3 个专名里 1 个在首现 3 章内解释过，0 个解释得太晚，2 个从未解释\n  · 玄天宗（首现第 2 章，全书未解释）\n      出处：林昭看着玄天宗的山门，心想这玄天宗倒也有些气派。\n  · 金丹期（首现第 2 章，全书未解释）\n      出处：林昭已是金丹期。\n\n口径：专名靠构词法后缀（宗/门/期/境/诀/丹/山/城…）+ 出现次数抽取，是启发式——人名这类没有后缀的词抽不到，要用 terms 显式给。异写合并要求「结构相近且不同段出现」，同段常一起出现的判为两个事物（如青云门/青云宗）。等级只认两侧都是等级词的句子，避免把「他比谁都高」当境界。"
+      }
+    },
+    {
+      "module": "relation",
+      "fn": "analyzeRelation",
+      "input": {
+        "chapters": [
+          {
+            "number": 1,
+            "text": "林昭走上青云山。「师兄，等等我。」林昭回头。沈砚笑道：「你走得太慢。」\n\n林昭与沈砚并肩而行。"
+          },
+          {
+            "number": 2,
+            "text": "「林兄，今日一战，可要当心。」林昭抱拳。沈砚点头，与林昭一起迎敌。"
+          },
+          {
+            "number": 3,
+            "text": "沈砚冷笑：「阿昭，你太天真了。」林昭咬牙：「你竟敢背叛宗门！」\n\n沈砚出手，两人决裂。"
+          },
+          {
+            "number": 4,
+            "text": "林昭恨得咬牙。沈砚夺走了灵脉。林昭发誓要报复。"
+          }
+        ],
+        "characters": [
+          "林昭",
+          "沈砚"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "mode": "graph",
+        "characters": [
+          {
+            "name": "林昭",
+            "mentions": 1101,
+            "aliases": [
+              "林兄"
+            ]
+          },
+          {
+            "name": "沈砚",
+            "mentions": 1099,
+            "aliases": []
+          }
+        ],
+        "cast": [
+          {
+            "name": "林昭",
+            "mentions": 10,
+            "windows": 8,
+            "chapters": 4,
+            "firstChapter": 1,
+            "lastChapter": 4,
+            "span": 4,
+            "density": 1,
+            "partners": 1,
+            "pairWeight": 4,
+            "topPartner": "沈砚"
+          },
+          {
+            "name": "沈砚",
+            "mentions": 6,
+            "windows": 8,
+            "chapters": 4,
+            "firstChapter": 1,
+            "lastChapter": 4,
+            "span": 4,
+            "density": 1,
+            "partners": 1,
+            "pairWeight": 4,
+            "topPartner": "林昭"
+          }
+        ],
+        "pairs": [
+          {
+            "a": "林昭",
+            "b": "沈砚",
+            "windows": 8,
+            "chapters": 4,
+            "firstChapter": 1,
+            "lastChapter": 4,
+            "trend": [
+              3,
+              2,
+              1,
+              2,
+              0
+            ],
+            "heat": 0.4,
+            "evidence": "林昭与沈砚并肩而行。"
+          }
+        ],
+        "topPairs": [
+          {
+            "a": "林昭",
+            "b": "沈砚",
+            "windows": 8,
+            "chapters": 4,
+            "firstChapter": 1,
+            "lastChapter": 4,
+            "trend": [
+              3,
+              2,
+              1,
+              2,
+              0
+            ],
+            "heat": 0.4,
+            "evidence": "林昭与沈砚并肩而行。"
+          }
+        ],
+        "appellations": [],
+        "attitudePairs": [],
+        "ambiguous": [],
+        "mergedCount": 1,
+        "source": "declared+auto",
+        "report": "人物共现（1–4 章 / 2 人 / 1 对 / 8 个共现窗）\n出场（按覆盖章数）：\n  林昭　4 章（首 1 / 末 4，密度 1）　配 1 人，最常与 沈砚\n  沈砚　4 章（首 1 / 末 4，密度 1）　配 1 人，最常与 林昭\n最密的配对：\n  林昭 × 沈砚　4 章（1–4）　降温 ×0.4\n别名归一（同一个人的不同写法）：\n  林昭 ← 林兄"
+      }
+    },
+    {
+      "module": "relation",
+      "fn": "analyzeRelation",
+      "input": {
+        "chapters": [
+          {
+            "number": 1,
+            "text": "林昭走上青云山。「师兄，等等我。」林昭回头。沈砚笑道：「你走得太慢。」\n\n林昭与沈砚并肩而行。"
+          },
+          {
+            "number": 2,
+            "text": "「林兄，今日一战，可要当心。」林昭抱拳。沈砚点头，与林昭一起迎敌。"
+          },
+          {
+            "number": 3,
+            "text": "沈砚冷笑：「阿昭，你太天真了。」林昭咬牙：「你竟敢背叛宗门！」\n\n沈砚出手，两人决裂。"
+          },
+          {
+            "number": 4,
+            "text": "林昭恨得咬牙。沈砚夺走了灵脉。林昭发誓要报复。"
+          }
+        ],
+        "characters": [
+          "林昭",
+          "沈砚"
+        ],
+        "mode": "attitude"
+      },
+      "expected": {
+        "ok": true,
+        "mode": "attitude",
+        "characters": [
+          {
+            "name": "林昭",
+            "mentions": 1101,
+            "aliases": [
+              "林兄"
+            ]
+          },
+          {
+            "name": "沈砚",
+            "mentions": 1099,
+            "aliases": []
+          }
+        ],
+        "cast": [
+          {
+            "name": "林昭",
+            "mentions": 10,
+            "windows": 8,
+            "chapters": 4,
+            "firstChapter": 1,
+            "lastChapter": 4,
+            "span": 4,
+            "density": 1,
+            "partners": 1,
+            "pairWeight": 4,
+            "topPartner": "沈砚"
+          },
+          {
+            "name": "沈砚",
+            "mentions": 6,
+            "windows": 8,
+            "chapters": 4,
+            "firstChapter": 1,
+            "lastChapter": 4,
+            "span": 4,
+            "density": 1,
+            "partners": 1,
+            "pairWeight": 4,
+            "topPartner": "林昭"
+          }
+        ],
+        "pairs": [
+          {
+            "a": "林昭",
+            "b": "沈砚",
+            "windows": 8,
+            "chapters": 4,
+            "firstChapter": 1,
+            "lastChapter": 4,
+            "trend": [
+              3,
+              2,
+              1,
+              2,
+              0
+            ],
+            "heat": 0.4,
+            "evidence": "林昭与沈砚并肩而行。"
+          }
+        ],
+        "topPairs": [
+          {
+            "a": "林昭",
+            "b": "沈砚",
+            "windows": 8,
+            "chapters": 4,
+            "firstChapter": 1,
+            "lastChapter": 4,
+            "trend": [
+              3,
+              2,
+              1,
+              2,
+              0
+            ],
+            "heat": 0.4,
+            "evidence": "林昭与沈砚并肩而行。"
+          }
+        ],
+        "appellations": [
+          {
+            "name": "林昭",
+            "given": "昭",
+            "series": [
+              {
+                "chapter": 2,
+                "full": 2,
+                "honor": 1,
+                "fam": 0,
+                "call": 1,
+                "score": 1
+              },
+              {
+                "chapter": 3,
+                "full": 1,
+                "honor": 0,
+                "fam": 1,
+                "call": 1,
+                "score": 3
+              }
+            ],
+            "early": 1,
+            "late": 3,
+            "shift": 2,
+            "honorific": 1,
+            "familiar": 1,
+            "full": 8
+          }
+        ],
+        "attitudePairs": [
+          {
+            "a": "林昭",
+            "b": "沈砚",
+            "segments": [
+              {
+                "trust": 7,
+                "affection": 7,
+                "hostility": 0,
+                "ambiguity": 0,
+                "windows": 3,
+                "conflict": 0,
+                "power": 0
+              },
+              {
+                "trust": 7,
+                "affection": 7,
+                "hostility": 0,
+                "ambiguity": 0,
+                "windows": 2,
+                "conflict": 0,
+                "power": 0
+              },
+              {
+                "trust": 2,
+                "affection": 3,
+                "hostility": 4.5,
+                "ambiguity": 0,
+                "windows": 1,
+                "conflict": 0,
+                "power": 0
+              },
+              {
+                "trust": 2,
+                "affection": 3,
+                "hostility": 7.5,
+                "ambiguity": 0,
+                "windows": 2,
+                "conflict": 0,
+                "power": 0
+              },
+              {
+                "trust": 5,
+                "affection": 5,
+                "hostility": 0,
+                "ambiguity": 0,
+                "windows": 0,
+                "conflict": 0,
+                "power": 0
+              }
+            ],
+            "peak": {
+              "trust": 2,
+              "affection": 3,
+              "hostility": 7.5,
+              "ambiguity": 0,
+              "windows": 2,
+              "conflict": 0,
+              "power": 0,
+              "at": 3
+            },
+            "tags": [],
+            "evidence": [
+              {
+                "chapter": 1,
+                "seg": 0,
+                "text": "」\n林昭与沈砚并肩而行。"
+              },
+              {
+                "chapter": 1,
+                "seg": 0,
+                "text": "林昭与沈砚并肩而行。"
+              },
+              {
+                "chapter": 2,
+                "seg": 1,
+                "text": "」林昭抱拳。沈砚点头，与林昭一起迎敌。"
+              }
+            ]
+          }
+        ],
+        "ambiguous": [],
+        "mergedCount": 1,
+        "source": "declared+auto",
+        "report": "人物共现（1–4 章 / 2 人 / 1 对 / 8 个共现窗）\n出场（按覆盖章数）：\n  林昭　4 章（首 1 / 末 4，密度 1）　配 1 人，最常与 沈砚\n  沈砚　4 章（首 1 / 末 4，密度 1）　配 1 人，最常与 林昭\n最密的配对：\n  林昭 × 沈砚　4 章（1–4）　降温 ×0.4\n别名归一（同一个人的不同写法）：\n  林昭 ← 林兄\n\n关系温度与称谓（1–4 章 / 1 对 / 1 人有称呼序列）\n配对语气（四维，峰值段；口径 = 两人同窗时的整体语气，不区分针对谁）：\n  林昭 × 沈砚　信任 2 / 亲近 3 / 敌意 7.5 / 模糊 0\n      证据：第 1 章「」\n林昭与沈砚并肩而行。」\n称谓漂移（称呼变了 = 关系变了，这是正文里最硬的证据）：\n  林昭　1 → 3（趋于亲近）　全名 8 / 敬称 1 / 亲昵 1"
+      }
+    },
+    {
+      "module": "foreshadow",
+      "fn": "analyzeThreads",
+      "input": {
+        "currentChapter": 20,
+        "threads": [
+          {
+            "id": "青冥玉佩",
+            "setup": "青冥玉佩的来历",
+            "chapter": 3,
+            "plan": 12,
+            "tier": "核心"
+          },
+          {
+            "id": "街角茶馆",
+            "setup": "街角新开的茶馆",
+            "chapter": 5,
+            "plan": 30,
+            "tier": "装饰"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "currentChapter": 20,
+        "open": 2,
+        "closed": 0,
+        "bad": 0,
+        "debt": 24,
+        "rows": [
+          {
+            "id": "青冥玉佩",
+            "setup": "青冥玉佩的来历",
+            "tier": "核心",
+            "weight": 3,
+            "plantedAt": 3,
+            "plan": 12,
+            "payoff": null,
+            "elapsed": 17,
+            "remaining": -8,
+            "urgency": 5.67,
+            "status": "已超期",
+            "overdueBy": 8,
+            "priority": 1024
+          },
+          {
+            "id": "街角茶馆",
+            "setup": "街角新开的茶馆",
+            "tier": "装饰",
+            "weight": 1,
+            "plantedAt": 5,
+            "plan": 30,
+            "payoff": null,
+            "elapsed": 15,
+            "remaining": 10,
+            "urgency": 0.6,
+            "status": "正常",
+            "overdueBy": 0,
+            "priority": 0.6
+          }
+        ],
+        "top": [
+          {
+            "id": "青冥玉佩",
+            "setup": "青冥玉佩的来历",
+            "tier": "核心",
+            "weight": 3,
+            "plantedAt": 3,
+            "plan": 12,
+            "payoff": null,
+            "elapsed": 17,
+            "remaining": -8,
+            "urgency": 5.67,
+            "status": "已超期",
+            "overdueBy": 8,
+            "priority": 1024
+          },
+          {
+            "id": "街角茶馆",
+            "setup": "街角新开的茶馆",
+            "tier": "装饰",
+            "weight": 1,
+            "plantedAt": 5,
+            "plan": 30,
+            "payoff": null,
+            "elapsed": 15,
+            "remaining": 10,
+            "urgency": 0.6,
+            "status": "正常",
+            "overdueBy": 0,
+            "priority": 0.6
+          }
+        ],
+        "problems": [
+          {
+            "code": "OVERDUE",
+            "level": "BLOCK",
+            "id": "青冥玉佩",
+            "detail": "青冥玉佩（核心）逾期 8 章未收：第 3 章埋，计划第 12 章",
+            "value": 8
+          }
+        ],
+        "report": "伏笔账（第 20 章）：未收 2 条／已收 0 条｜欠账点数 24\n  青冥玉佩［核心］已超期｜第3章埋 计划第12章｜紧急度 5.67｜青冥玉佩的来历\n  街角茶馆［装饰］正常｜第5章埋 计划第30章｜紧急度 0.6｜街角新开的茶馆\n  逾期 1 条，最急：青冥玉佩"
+      }
+    },
+    {
+      "module": "foreshadow",
+      "fn": "analyzeThreads",
+      "input": {
+        "currentChapter": 60,
+        "staleAfter": 40,
+        "threads": [
+          {
+            "id": "旧约",
+            "setup": "山门旧约",
+            "chapter": 5,
+            "tier": "支线"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "currentChapter": 60,
+        "open": 1,
+        "closed": 0,
+        "bad": 0,
+        "debt": 0,
+        "rows": [
+          {
+            "id": "旧约",
+            "setup": "山门旧约",
+            "tier": "支线",
+            "weight": 2,
+            "plantedAt": 5,
+            "plan": null,
+            "payoff": null,
+            "elapsed": 55,
+            "remaining": null,
+            "urgency": null,
+            "status": "数据不足",
+            "overdueBy": 0,
+            "priority": 0
+          }
+        ],
+        "top": [],
+        "problems": [
+          {
+            "code": "STALE",
+            "level": "WARN",
+            "id": "旧约",
+            "detail": "旧约 埋了 55 章仍无回收计划（第 5 章埋）——要么排期，要么明确放弃",
+            "value": 55
+          }
+        ],
+        "report": "伏笔账（第 60 章）：未收 1 条／已收 0 条｜欠账点数 0\n  旧约［支线］数据不足｜第5章埋 无计划｜紧急度 -｜山门旧约\n  无排期 1 条：旧约"
+      }
+    },
+    {
+      "module": "gate",
+      "fn": "checkGates",
+      "input": {
+        "text": "林昭推开青铜门，只见铜扣上刻着一行小字。他低声道：「来了。」",
+        "contract": {
+          "musts": [
+            {
+              "label": "铜扣",
+              "value": "铜扣"
+            },
+            {
+              "label": "青铜门",
+              "value": "青铜门"
+            },
+            {
+              "label": "玉佩",
+              "value": "玉佩"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "pass": false,
+        "status": "BLOCK",
+        "gates": [
+          {
+            "id": "must",
+            "label": "契约项核对",
+            "status": "BLOCK",
+            "message": "1/3 项契约未出现：玉佩",
+            "total": 3,
+            "hit": [
+              {
+                "id": "m1",
+                "label": "铜扣",
+                "offset": 11,
+                "matchedBy": "铜扣"
+              },
+              {
+                "id": "m2",
+                "label": "青铜门",
+                "offset": 5,
+                "matchedBy": "青铜门"
+              }
+            ],
+            "missing": [
+              {
+                "id": "m3",
+                "label": "玉佩",
+                "kind": "keyword",
+                "value": "玉佩",
+                "aliases": [],
+                "reason": "not-found"
+              }
+            ],
+            "covered": [
+              {
+                "id": "m1",
+                "label": "铜扣",
+                "offset": 11,
+                "matchedBy": "铜扣"
+              },
+              {
+                "id": "m2",
+                "label": "青铜门",
+                "offset": 5,
+                "matchedBy": "青铜门"
+              }
+            ],
+            "missed": [
+              {
+                "id": "m3",
+                "label": "玉佩",
+                "kind": "keyword",
+                "value": "玉佩",
+                "aliases": [],
+                "reason": "not-found"
+              }
+            ],
+            "remedy": "在正文补写缺失项：玉佩；若是有意留到后文，补 aliases 或走复核确认给理由"
+          },
+          {
+            "id": "timeline",
+            "label": "双时间线防剧透",
+            "status": "SKIP",
+            "message": "契约没有声明作者真相词，跳过"
+          },
+          {
+            "id": "wordGate",
+            "label": "字数闸门",
+            "status": "SKIP",
+            "message": "契约没有设定本章目标字数，跳过"
+          },
+          {
+            "id": "cast",
+            "label": "角色出场对账",
+            "status": "SKIP",
+            "message": "契约没有声明出场名单，跳过"
+          },
+          {
+            "id": "degenerate",
+            "label": "退化检测",
+            "status": "SKIP",
+            "message": "正文太短（不足 3 段 / 5 句），不做退化检测"
+          }
+        ],
+        "summary": {
+          "total": 5,
+          "pass": 0,
+          "warn": 0,
+          "block": 1,
+          "skip": 4
+        }
+      }
+    },
+    {
+      "module": "gate",
+      "fn": "checkGates",
+      "input": {
+        "text": "一二三。",
+        "contract": {
+          "wordTarget": {
+            "target": 100,
+            "tolerance": 0.2
+          }
+        }
+      },
+      "expected": {
+        "pass": true,
+        "status": "WARN",
+        "gates": [
+          {
+            "id": "must",
+            "label": "契约项核对",
+            "status": "SKIP",
+            "message": "契约里没有 must 项，跳过"
+          },
+          {
+            "id": "timeline",
+            "label": "双时间线防剧透",
+            "status": "SKIP",
+            "message": "契约没有声明作者真相词，跳过"
+          },
+          {
+            "id": "wordGate",
+            "label": "字数闸门",
+            "status": "WARN",
+            "message": "汉字 3 低于下限 80（目标 100 ±20%），需扩写约 77 字",
+            "chars": 3,
+            "target": 100,
+            "lo": 80,
+            "hi": 120,
+            "verdict": "short",
+            "longest": [
+              "一二三。"
+            ],
+            "shortest": [
+              "一二三。"
+            ],
+            "remedy": "优先扩最短的段落（见 shortest）：补一个具体动作或物件细节，约 77 字"
+          },
+          {
+            "id": "cast",
+            "label": "角色出场对账",
+            "status": "SKIP",
+            "message": "契约没有声明出场名单，跳过"
+          },
+          {
+            "id": "degenerate",
+            "label": "退化检测",
+            "status": "SKIP",
+            "message": "正文太短（不足 3 段 / 5 句），不做退化检测"
+          }
+        ],
+        "summary": {
+          "total": 5,
+          "pass": 0,
+          "warn": 1,
+          "block": 0,
+          "skip": 4
+        }
+      }
+    },
+    {
+      "module": "gate",
+      "fn": "checkGates+acks",
+      "input": {
+        "text": "他心中一动。",
+        "contract": {
+          "musts": [
+            {
+              "label": "玉佩",
+              "value": "玉佩"
+            }
+          ],
+          "wordTarget": {
+            "target": 50,
+            "tolerance": 0.2
+          },
+          "cast": {
+            "expected": [
+              "林昭",
+              "沈砚"
+            ]
+          },
+          "timeline": {
+            "authorTruth": [
+              "玉佩"
+            ]
+          }
+        }
+      },
+      "expected": {
+        "pass": false,
+        "status": "BLOCK",
+        "gates": [
+          {
+            "id": "must",
+            "label": "契约项核对",
+            "status": "BLOCK",
+            "message": "1/1 项契约未出现：玉佩",
+            "total": 1,
+            "hit": [],
+            "missing": [
+              {
+                "id": "m1",
+                "label": "玉佩",
+                "kind": "keyword",
+                "value": "玉佩",
+                "aliases": [],
+                "reason": "not-found"
+              }
+            ],
+            "covered": [],
+            "missed": [
+              {
+                "id": "m1",
+                "label": "玉佩",
+                "kind": "keyword",
+                "value": "玉佩",
+                "aliases": [],
+                "reason": "not-found"
+              }
+            ],
+            "remedy": "在正文补写缺失项：玉佩；若是有意留到后文，补 aliases 或走复核确认给理由"
+          },
+          {
+            "id": "timeline",
+            "label": "双时间线防剧透",
+            "status": "PASS",
+            "message": "1 个作者真相词均未泄漏",
+            "checked": 1,
+            "leaks": [],
+            "remedy": ""
+          },
+          {
+            "id": "wordGate",
+            "label": "字数闸门",
+            "status": "WARN",
+            "message": "汉字 5 低于下限 40（目标 50 ±20%），需扩写约 35 字",
+            "chars": 5,
+            "target": 50,
+            "lo": 40,
+            "hi": 60,
+            "verdict": "short",
+            "longest": [
+              "他心中一动。"
+            ],
+            "shortest": [
+              "他心中一动。"
+            ],
+            "remedy": "优先扩最短的段落（见 shortest）：补一个具体动作或物件细节，约 35 字"
+          },
+          {
+            "id": "cast",
+            "label": "角色出场对账",
+            "status": "WARN",
+            "message": "计划出场却没写：林昭、沈砚",
+            "expected": [
+              "林昭",
+              "沈砚"
+            ],
+            "forbidden": [],
+            "missing": [
+              "林昭",
+              "沈砚"
+            ],
+            "unwanted": [],
+            "remedy": "补写 林昭、沈砚 的出场动作；若是有意安排，走复核确认给理由"
+          },
+          {
+            "id": "degenerate",
+            "label": "退化检测",
+            "status": "SKIP",
+            "message": "正文太短（不足 3 段 / 5 句），不做退化检测"
+          }
+        ],
+        "summary": {
+          "total": 5,
+          "pass": 1,
+          "warn": 2,
+          "block": 1,
+          "skip": 1
+        }
+      }
+    },
+    {
+      "module": "dialogue",
+      "fn": "analyzeDialogue",
+      "input": {
+        "chapters": [
+          {
+            "number": 1,
+            "text": "林昭推开门：“你来晚了。”\n\n沈砚笑道：“路上有事。”\n\n“什么事？”林昭问。\n\n“你也知道，山上雪大。”沈砚答。\n\n林昭皱眉：“我不明白。”\n\n“所谓机缘，就是命里该有。”沈砚说。"
+          },
+          {
+            "number": 2,
+            "text": "“你是谁？”\n\n“你猜。”\n\n“我不猜。”"
+          }
+        ],
+        "characters": [
+          "林昭",
+          "沈砚"
+        ],
+        "mode": "all"
+      },
+      "expected": {
+        "ok": true,
+        "mode": "all",
+        "level": "single",
+        "levelText": "single —— 只测到统计性提示，不足以上升",
+        "chapters": 2,
+        "summary": {
+          "quotes": 9,
+          "utterances": 9,
+          "turns": 9,
+          "resolved": 5,
+          "group": 0,
+          "unresolved": 4,
+          "resolvedRatio": 0.5555555555555556,
+          "dialogueChars": 52,
+          "narrationChars": 28,
+          "dialogueRatio": 0.65,
+          "avgUtteranceChars": 5.777777777777778
+        },
+        "hits": [
+          {
+            "kind": "EXPOSITION",
+            "label": "说明式对白",
+            "level": "note",
+            "count": 2,
+            "chapters": [
+              1
+            ],
+            "detail": "有 2 句台词在互相告知双方都该知道的事（「你也知道」「正如我所说」「所谓…就是」）。设定该由冲突带出来，不该由角色口述。",
+            "firstChapter": 1,
+            "evidence": [
+              {
+                "text": "你也知道，山上雪大。",
+                "chapter": 1
+              },
+              {
+                "text": "所谓机缘，就是命里该有。",
+                "chapter": 1
+              }
+            ]
+          }
+        ],
+        "perChapter": [
+          {
+            "number": 1,
+            "stats": {
+              "quotes": 6,
+              "utterances": 6,
+              "turns": 6,
+              "resolved": 5,
+              "group": 0,
+              "unresolved": 1,
+              "resolvedRatio": 0.8333333333333334,
+              "byLayer": {
+                "unresolved": 1,
+                "prefix": 1,
+                "postfix": 3,
+                "action": 1
+              },
+              "speakers": [
+                {
+                  "name": "沈砚",
+                  "lines": 3
+                },
+                {
+                  "name": "林昭",
+                  "lines": 2
+                }
+              ],
+              "dialogueChars": 41,
+              "narrationChars": 28,
+              "dialogueRatio": 0.5942028985507246,
+              "avgUtteranceChars": 6.833333333333333,
+              "avgTurnLines": 1,
+              "soloTurns": 0
+            },
+            "hits": [
+              {
+                "kind": "EXPOSITION",
+                "label": "说明式对白",
+                "level": "note",
+                "count": 2,
+                "detail": "有 2 句台词在互相告知双方都该知道的事（「你也知道」「正如我所说」「所谓…就是」）。设定该由冲突带出来，不该由角色口述。",
+                "evidence": [
+                  {
+                    "text": "你也知道，山上雪大。"
+                  },
+                  {
+                    "text": "所谓机缘，就是命里该有。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "stats": {
+              "quotes": 3,
+              "utterances": 3,
+              "turns": 3,
+              "resolved": 0,
+              "group": 0,
+              "unresolved": 3,
+              "resolvedRatio": 0,
+              "byLayer": {
+                "unresolved": 3
+              },
+              "speakers": [],
+              "dialogueChars": 11,
+              "narrationChars": 0,
+              "dialogueRatio": 1,
+              "avgUtteranceChars": 3.6666666666666665,
+              "avgTurnLines": 1,
+              "soloTurns": 0
+            },
+            "hits": []
+          }
+        ],
+        "voices": {
+          "speakers": [],
+          "pairs": [],
+          "outliers": [],
+          "minLines": 6
+        },
+        "undeclared": [],
+        "report": "对话体检（2 章）\n判定：single —— 只测到统计性提示，不足以上升\n\n规模：引语 9 条 → 合并后台词 9 条｜对话 52 字，占全文 65.0%｜轮次 9（平均 1.00 条/轮）\n归属：已定 5（56%）｜群体 0｜未定 4　　**口径：可归属率，不是准确率**（没有人工 gold，准确率无从计算）\n\n命中 1 类：\n  [记] 说明式对白（2 处，第 1 章）\n      有 2 句台词在互相告知双方都该知道的事（「你也知道」「正如我所说」「所谓…就是」）。设定该由冲突带出来，不该由角色口述。\n      例（第 1 章）：「你也知道，山上雪大。」\n      例（第 1 章）：「所谓机缘，就是命里该有。」\n\n台词指纹（0 个够样本的角色，每人 ≥6 条）\n  · 没有一个角色攒够台词样本，跳过指纹\n\n说明：单指标不定罪；同一种毛病出现多次仍只算一类。别名未归并，同一角色的不同称呼会各算一份台词指纹。"
+      }
+    },
+    {
+      "module": "strand",
+      "fn": "analyzeStrands",
+      "input": {
+        "chapters": [
+          {
+            "chapter": 1,
+            "strand": "主线"
+          },
+          {
+            "chapter": 2,
+            "strand": "主线"
+          },
+          {
+            "chapter": 3,
+            "strand": "主线"
+          },
+          {
+            "chapter": 4,
+            "strand": "主线"
+          },
+          {
+            "chapter": 5,
+            "strand": "主线"
+          },
+          {
+            "chapter": 6,
+            "strand": "主线"
+          },
+          {
+            "chapter": 7,
+            "strand": "主线"
+          },
+          {
+            "chapter": 8,
+            "strand": "主线"
+          },
+          {
+            "chapter": 9,
+            "strand": "主线"
+          },
+          {
+            "chapter": 10,
+            "strand": "主线"
+          },
+          {
+            "chapter": 11,
+            "strand": "主线"
+          },
+          {
+            "chapter": 12,
+            "strand": "主线"
+          }
+        ],
+        "currentChapter": 12
+      },
+      "expected": {
+        "ok": true,
+        "total": 12,
+        "span": [
+          1,
+          12
+        ],
+        "currentChapter": 12,
+        "ratios": {
+          "主线": {
+            "count": 12,
+            "ratio": 1
+          }
+        },
+        "per": {
+          "主线": {
+            "count": 12,
+            "ratio": 1,
+            "maxRun": 12,
+            "maxRunAt": [
+              1,
+              12
+            ],
+            "maxGap": 0,
+            "maxGapAt": null,
+            "tailGap": 0,
+            "lastAt": 12
+          },
+          "感情": {
+            "count": 0,
+            "ratio": 0,
+            "maxRun": 0,
+            "maxRunAt": null,
+            "maxGap": 12,
+            "maxGapAt": [
+              1,
+              12
+            ],
+            "tailGap": 12,
+            "lastAt": null
+          },
+          "世界观": {
+            "count": 0,
+            "ratio": 0,
+            "maxRun": 0,
+            "maxRunAt": null,
+            "maxGap": 12,
+            "maxGapAt": [
+              1,
+              12
+            ],
+            "tailGap": 12,
+            "lastAt": null
+          },
+          "支线": {
+            "count": 0,
+            "ratio": 0,
+            "maxRun": 0,
+            "maxRunAt": null,
+            "maxGap": 12,
+            "maxGapAt": [
+              1,
+              12
+            ],
+            "tailGap": 12,
+            "lastAt": null
+          },
+          "番外": {
+            "count": 0,
+            "ratio": 0,
+            "maxRun": 0,
+            "maxRunAt": null,
+            "maxGap": 12,
+            "maxGapAt": [
+              1,
+              12
+            ],
+            "tailGap": 12,
+            "lastAt": null
+          }
+        },
+        "starvation": [
+          {
+            "strand": "感情",
+            "ratio": 0,
+            "deficit": 0.2,
+            "score": 1
+          },
+          {
+            "strand": "世界观",
+            "ratio": 0,
+            "deficit": 0.1,
+            "score": 1
+          }
+        ],
+        "alternation": 0,
+        "dup": 0,
+        "unparsed": 0,
+        "unlabeled": 0,
+        "violations": [
+          {
+            "code": "STRAND_HIGH",
+            "strand": "主线",
+            "level": "WARN",
+            "detail": "主线占比 100.0% 高于目标上限 65%",
+            "value": 1,
+            "bound": 0.65
+          },
+          {
+            "code": "STRAND_LOW",
+            "strand": "感情",
+            "level": "WARN",
+            "detail": "感情线占比 0.0% 低于目标下限 20%",
+            "value": 0,
+            "bound": 0.2
+          },
+          {
+            "code": "STRAND_LOW",
+            "strand": "世界观",
+            "level": "WARN",
+            "detail": "世界观线占比 0.0% 低于目标下限 10%",
+            "value": 0,
+            "bound": 0.1
+          },
+          {
+            "code": "STRAND_RUN",
+            "strand": "主线",
+            "level": "WARN",
+            "detail": "主线连续 12 章（限 5 章），第 1–12 章",
+            "value": 12,
+            "bound": 5
+          },
+          {
+            "code": "STRAND_GAP_TAIL",
+            "strand": "感情",
+            "level": "WARN",
+            "detail": "感情线断档 12 章（限 10 章）：从第 1 章起至今（12 章）",
+            "value": 12,
+            "bound": 10
+          }
+        ]
+      }
+    },
+    {
+      "module": "strand",
+      "fn": "analyzeStrands",
+      "input": {
+        "chapters": [
+          {
+            "chapter": 1,
+            "strand": "主线"
+          },
+          {
+            "chapter": 2,
+            "strand": "主线"
+          },
+          {
+            "chapter": 3,
+            "strand": "感情"
+          },
+          {
+            "chapter": 4,
+            "strand": "主线"
+          },
+          {
+            "chapter": 5,
+            "strand": "世界观"
+          },
+          {
+            "chapter": 6,
+            "strand": "主线"
+          }
+        ],
+        "currentChapter": 30
+      },
+      "expected": {
+        "ok": true,
+        "total": 6,
+        "span": [
+          1,
+          6
+        ],
+        "currentChapter": 30,
+        "ratios": {
+          "主线": {
+            "count": 4,
+            "ratio": 0.6667
+          },
+          "感情": {
+            "count": 1,
+            "ratio": 0.1667
+          },
+          "世界观": {
+            "count": 1,
+            "ratio": 0.1667
+          }
+        },
+        "per": {
+          "主线": {
+            "count": 4,
+            "ratio": 0.6667,
+            "maxRun": 2,
+            "maxRunAt": [
+              1,
+              2
+            ],
+            "maxGap": 1,
+            "maxGapAt": [
+              3,
+              3
+            ],
+            "tailGap": 24,
+            "lastAt": 6
+          },
+          "感情": {
+            "count": 1,
+            "ratio": 0.1667,
+            "maxRun": 1,
+            "maxRunAt": [
+              3,
+              3
+            ],
+            "maxGap": 0,
+            "maxGapAt": null,
+            "tailGap": 27,
+            "lastAt": 3
+          },
+          "世界观": {
+            "count": 1,
+            "ratio": 0.1667,
+            "maxRun": 1,
+            "maxRunAt": [
+              5,
+              5
+            ],
+            "maxGap": 0,
+            "maxGapAt": null,
+            "tailGap": 25,
+            "lastAt": 5
+          },
+          "支线": {
+            "count": 0,
+            "ratio": 0,
+            "maxRun": 0,
+            "maxRunAt": null,
+            "maxGap": 30,
+            "maxGapAt": [
+              1,
+              30
+            ],
+            "tailGap": 30,
+            "lastAt": null
+          },
+          "番外": {
+            "count": 0,
+            "ratio": 0,
+            "maxRun": 0,
+            "maxRunAt": null,
+            "maxGap": 30,
+            "maxGapAt": [
+              1,
+              30
+            ],
+            "tailGap": 30,
+            "lastAt": null
+          }
+        },
+        "starvation": [
+          {
+            "strand": "感情",
+            "ratio": 0.1667,
+            "deficit": 0.0333,
+            "score": 0.167
+          }
+        ],
+        "alternation": 0.8,
+        "dup": 0,
+        "unparsed": 0,
+        "unlabeled": 0,
+        "violations": [
+          {
+            "code": "STRAND_HIGH",
+            "strand": "主线",
+            "level": "WARN",
+            "detail": "主线占比 66.7% 高于目标上限 65%",
+            "value": 0.6667,
+            "bound": 0.65
+          },
+          {
+            "code": "STRAND_LOW",
+            "strand": "感情",
+            "level": "WARN",
+            "detail": "感情线占比 16.7% 低于目标下限 20%",
+            "value": 0.1667,
+            "bound": 0.2
+          },
+          {
+            "code": "STRAND_GAP_TAIL",
+            "strand": "感情",
+            "level": "BLOCK",
+            "detail": "感情线断档 27 章（限 10 章）：从第 4 章起至今（27 章）",
+            "value": 27,
+            "bound": 10
+          },
+          {
+            "code": "STRAND_GAP_TAIL",
+            "strand": "世界观",
+            "level": "BLOCK",
+            "detail": "世界观线断档 25 章（限 15 章）：从第 6 章起至今（25 章）",
+            "value": 25,
+            "bound": 15
+          }
+        ]
+      }
+    },
+    {
+      "module": "tension",
+      "fn": "analyzeTension",
+      "input": {
+        "chapters": [
+          {
+            "chapter": 1,
+            "tension": 0.3
+          },
+          {
+            "chapter": 2,
+            "tension": 0.3
+          },
+          {
+            "chapter": 3,
+            "tension": 0.3
+          },
+          {
+            "chapter": 4,
+            "tension": 0.3
+          },
+          {
+            "chapter": 5,
+            "tension": 0.3
+          },
+          {
+            "chapter": 6,
+            "tension": 0.3
+          },
+          {
+            "chapter": 7,
+            "tension": 0.3
+          },
+          {
+            "chapter": 8,
+            "tension": 0.3
+          },
+          {
+            "chapter": 9,
+            "tension": 0.3
+          },
+          {
+            "chapter": 10,
+            "tension": 0.3
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "series": [
+          {
+            "chapter": 1,
+            "tension": 0.3
+          },
+          {
+            "chapter": 2,
+            "tension": 0.3
+          },
+          {
+            "chapter": 3,
+            "tension": 0.3
+          },
+          {
+            "chapter": 4,
+            "tension": 0.3
+          },
+          {
+            "chapter": 5,
+            "tension": 0.3
+          },
+          {
+            "chapter": 6,
+            "tension": 0.3
+          },
+          {
+            "chapter": 7,
+            "tension": 0.3
+          },
+          {
+            "chapter": 8,
+            "tension": 0.3
+          },
+          {
+            "chapter": 9,
+            "tension": 0.3
+          },
+          {
+            "chapter": 10,
+            "tension": 0.3
+          }
+        ],
+        "stats": {
+          "n": 10,
+          "mean": 0.3,
+          "sd": 0,
+          "min": 0.3,
+          "max": 0.3,
+          "peakChapter": 1,
+          "troughChapter": 1
+        },
+        "peaks": [],
+        "flats": [
+          {
+            "from": 1,
+            "to": 10,
+            "spread": 0,
+            "mean": 0.3
+          }
+        ],
+        "segments": [
+          {
+            "from": 0,
+            "to": 9,
+            "mean": 0.3,
+            "n": 10
+          }
+        ],
+        "lastPeak": null,
+        "peakDue": 10,
+        "currentChapter": 10,
+        "missing": 0,
+        "dup": 0,
+        "unparsed": 0,
+        "violations": [
+          {
+            "code": "NO_PEAK",
+            "level": "WARN",
+            "detail": "全书 10 章没有一个 ≥0.55 的峰（最高 0.3 在第 1 章）"
+          },
+          {
+            "code": "FLAT",
+            "level": "WARN",
+            "detail": "第 1–10 章张力几乎不动（极差 0，均值 0.3）——连续多章同一强度，读者会走神",
+            "span": [
+              1,
+              10
+            ],
+            "value": 0
+          }
+        ],
+        "config": {
+          "window": 4,
+          "flatSpread": 0.08,
+          "peakFloor": 0.55,
+          "peakGapMax": 6,
+          "openingWindow": 3,
+          "openingHot": 0.78,
+          "closingWindow": 3
+        }
+      }
+    },
+    {
+      "module": "presence",
+      "fn": "analyzePresence",
+      "input": {
+        "chapters": [
+          {
+            "chapter": 1,
+            "text": "林昭和沈砚一起上山。"
+          },
+          {
+            "chapter": 2,
+            "text": "林昭一个人走。"
+          },
+          {
+            "chapter": 3,
+            "text": "沈砚回头看了林昭一眼。"
+          },
+          {
+            "chapter": 4,
+            "text": "林昭继续走。"
+          },
+          {
+            "chapter": 5,
+            "text": "林昭到了山顶。"
+          },
+          {
+            "chapter": 6,
+            "text": "林昭坐下。"
+          },
+          {
+            "chapter": 7,
+            "text": "林昭下山。"
+          }
+        ],
+        "characters": [
+          "林昭",
+          "沈砚"
+        ],
+        "currentChapter": 7,
+        "absenceLimit": 3
+      },
+      "expected": {
+        "ok": true,
+        "rows": [
+          {
+            "name": "沈砚",
+            "firstAt": 1,
+            "lastAt": 3,
+            "chapters": 2,
+            "lines": 0,
+            "tailGap": 4,
+            "maxGap": 1,
+            "maxGapAt": [
+              2,
+              2
+            ],
+            "isLead": false
+          },
+          {
+            "name": "林昭",
+            "firstAt": 1,
+            "lastAt": 7,
+            "chapters": 7,
+            "lines": 0,
+            "tailGap": 0,
+            "maxGap": 0,
+            "maxGapAt": null,
+            "isLead": false
+          }
+        ],
+        "problems": [
+          {
+            "code": "ABSENT",
+            "level": "WARN",
+            "who": "沈砚",
+            "detail": "沈砚从第 3 章起 4 章没露面（限 3 章）",
+            "value": 4,
+            "bound": 3
+          }
+        ],
+        "currentChapter": 7,
+        "declared": 2,
+        "limit": 3,
+        "leadLimit": 5,
+        "lead": null,
+        "light": true
+      }
+    },
+    {
+      "module": "style",
+      "fn": "analyzeStyle",
+      "input": {
+        "chapters": [
+          {
+            "number": 1,
+            "text": "三月初七，林昭到了青云山。山风很冷。他缩了缩脖子，抬眼望去，只见云雾翻涌。\n\n「你来晚了。」沈砚说。\n\n林昭没有说话。他握紧手里的剑，一步一步走进山门。"
+          },
+          {
+            "number": 2,
+            "text": "夜里，林昭翻来覆去睡不着。他忽然听见门外有动静。\n\n「谁？」他低声问。\n\n沈砚推门进来，摇了摇头。「别出声。」\n\n林昭点了点头。"
+          },
+          {
+            "number": 3,
+            "text": "第二天一早，两人沿着山路往上走。林昭不时回头张望。\n\n「怕什么。」沈砚淡淡地说。\n\n林昭没有回答。他的脚尖踢在一块石头上，踉跄了一下。"
+          },
+          {
+            "number": 4,
+            "text": "到了山顶，雾散了。林昭心中一动，仿佛看见了什么。\n\n「那是……」他喃喃道。\n\n沈砚没有说话。他接着往前面走去。"
+          },
+          {
+            "number": 5,
+            "text": "山风呼啸。林昭握紧了拳头。他忽然感到一阵紧张，心跳得厉害。\n\n「走。」沈砚说。\n\n林昭点了点头，跟了上去。"
+          },
+          {
+            "number": 6,
+            "text": "穿过松林，眼前豁然开朗。林昭不由得停住脚步。\n\n「这里就是青云深谷？」他忍不住问。\n\n沈砚微微点头。"
+          }
+        ],
+        "characters": [
+          "林昭",
+          "沈砚"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "level": "single",
+        "verdict": {
+          "families": [
+            {
+              "family": "template",
+              "label": "模板腔（句式套子/情绪直写/套话）",
+              "signals": [
+                "4 处命中（分布在 3 章）：第4章 套话 ×1（心中一动…）；第5章 情绪直写 ×1；第6章 套话 ×2（不由得、忍不住…）"
+              ],
+              "verdict": "note"
+            }
+          ],
+          "over": [],
+          "level": "single"
+        },
+        "fingerprint": {
+          "chars": 339,
+          "sentences": 38,
+          "paragraphs": 19,
+          "values": {
+            "sentenceMean": 8.92,
+            "sentenceCv": 0.465,
+            "paragraphMean": 17.84,
+            "paragraphCv": 0.414,
+            "dialogueRatio": 0.088,
+            "shortRatio": 0.553,
+            "longRatio": 0,
+            "abstractPer1k": 14.75,
+            "explanationPer1k": 0,
+            "functionWordRatio": 0.115,
+            "mattr": 0.978,
+            "nominalizationPer1k": 2.95,
+            "passivePer1k": 0,
+            "connectiveChainRatio": 0,
+            "dashPer1k": 0,
+            "ellipsisPer1k": 2.95,
+            "questionPer1k": 5.9,
+            "exclaimPer1k": 0,
+            "topOpenerShare": 0.214,
+            "topTrigramShare": 0.0344
+          }
+        },
+        "baseline": {
+          "values": {
+            "sentenceMean": 8.985,
+            "sentenceCv": 0.4507,
+            "paragraphMean": 18.0267,
+            "paragraphCv": 0.4107,
+            "dialogueRatio": 0.0917,
+            "shortRatio": 0.5438,
+            "longRatio": 0,
+            "abstractPer1k": 15.8117,
+            "explanationPer1k": 0,
+            "functionWordRatio": 0.1147,
+            "mattr": 0.9793,
+            "nominalizationPer1k": 3.4017,
+            "passivePer1k": 0,
+            "connectiveChainRatio": 0,
+            "dashPer1k": 0,
+            "ellipsisPer1k": 3.2683,
+            "questionPer1k": 6.4967,
+            "exclaimPer1k": 0,
+            "topOpenerShare": 0.2168,
+            "topTrigramShare": 0.0353
+          },
+          "bands": {
+            "sentenceMean": {
+              "band": [
+                6.485,
+                11.485
+              ],
+              "n": 6
+            },
+            "sentenceCv": {
+              "band": [
+                0.3199,
+                0.5814
+              ],
+              "n": 6
+            },
+            "paragraphMean": {
+              "band": [
+                10.0267,
+                26.0267
+              ],
+              "n": 6
+            },
+            "paragraphCv": {
+              "band": [
+                0.2989,
+                0.5224
+              ],
+              "n": 6
+            },
+            "dialogueRatio": {
+              "band": [
+                0.0317,
+                0.1517
+              ],
+              "n": 6
+            },
+            "shortRatio": {
+              "band": [
+                0.4458,
+                0.6418
+              ],
+              "n": 6
+            },
+            "longRatio": {
+              "band": [
+                0,
+                0.04
+              ],
+              "n": 6
+            },
+            "abstractPer1k": {
+              "band": [
+                9.2417,
+                22.3817
+              ],
+              "n": 6
+            },
+            "explanationPer1k": {
+              "band": [
+                0,
+                0.8
+              ],
+              "n": 6
+            },
+            "functionWordRatio": {
+              "band": [
+                0.0849,
+                0.1444
+              ],
+              "n": 6
+            },
+            "mattr": {
+              "band": [
+                0.8324,
+                1.1262
+              ],
+              "n": 6
+            },
+            "nominalizationPer1k": {
+              "band": [
+                0,
+                8.5042
+              ],
+              "n": 6
+            },
+            "passivePer1k": {
+              "band": [
+                0,
+                0.5
+              ],
+              "n": 6
+            },
+            "connectiveChainRatio": {
+              "band": [
+                0,
+                0.04
+              ],
+              "n": 6
+            },
+            "dashPer1k": {
+              "band": [
+                0,
+                0.4
+              ],
+              "n": 6
+            },
+            "ellipsisPer1k": {
+              "band": [
+                0,
+                8.1708
+              ],
+              "n": 6
+            },
+            "questionPer1k": {
+              "band": [
+                0,
+                16.2417
+              ],
+              "n": 6
+            },
+            "exclaimPer1k": {
+              "band": [
+                0,
+                0.2
+              ],
+              "n": 6
+            },
+            "topOpenerShare": {
+              "band": [
+                0.1173,
+                0.3163
+              ],
+              "n": 6
+            },
+            "topTrigramShare": {
+              "band": [
+                0.0153,
+                0.0553
+              ],
+              "n": 6
+            }
+          },
+          "samples": 6,
+          "provisional": false
+        },
+        "compared": {
+          "dimensions": [
+            {
+              "key": "sentenceMean",
+              "label": "平均句长",
+              "value": 8.92,
+              "baseline": 8.985,
+              "band": [
+                6.485,
+                11.485
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "rhythm",
+              "distance": 0
+            },
+            {
+              "key": "sentenceCv",
+              "label": "句长波动",
+              "value": 0.465,
+              "baseline": 0.4507,
+              "band": [
+                0.3199,
+                0.5814
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "rhythm",
+              "distance": 0
+            },
+            {
+              "key": "paragraphMean",
+              "label": "平均段长",
+              "value": 17.84,
+              "baseline": 18.0267,
+              "band": [
+                10.0267,
+                26.0267
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "rhythm",
+              "distance": 0
+            },
+            {
+              "key": "paragraphCv",
+              "label": "段长波动",
+              "value": 0.414,
+              "baseline": 0.4107,
+              "band": [
+                0.2989,
+                0.5224
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "rhythm",
+              "distance": 0
+            },
+            {
+              "key": "dialogueRatio",
+              "label": "对话占比",
+              "value": 0.088,
+              "baseline": 0.0917,
+              "band": [
+                0.0317,
+                0.1517
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "rhythm",
+              "distance": 0
+            },
+            {
+              "key": "shortRatio",
+              "label": "短句占比",
+              "value": 0.553,
+              "baseline": 0.5438,
+              "band": [
+                0.4458,
+                0.6418
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "rhythm",
+              "distance": 0
+            },
+            {
+              "key": "longRatio",
+              "label": "长句占比",
+              "value": 0,
+              "baseline": 0,
+              "band": [
+                0,
+                0.04
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "rhythm",
+              "distance": 0
+            },
+            {
+              "key": "abstractPer1k",
+              "label": "抽象修饰/千字",
+              "value": 14.75,
+              "baseline": 15.8117,
+              "band": [
+                9.2417,
+                22.3817
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "density",
+              "distance": 0
+            },
+            {
+              "key": "explanationPer1k",
+              "label": "解释连词/千字",
+              "value": 0,
+              "baseline": 0,
+              "band": [
+                0,
+                0.8
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "density",
+              "distance": 0
+            },
+            {
+              "key": "functionWordRatio",
+              "label": "虚词占比",
+              "value": 0.115,
+              "baseline": 0.1147,
+              "band": [
+                0.0849,
+                0.1444
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "density",
+              "distance": 0
+            },
+            {
+              "key": "mattr",
+              "label": "词汇丰富度",
+              "value": 0.978,
+              "baseline": 0.9793,
+              "band": [
+                0.8324,
+                1.1262
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "lexicon",
+              "distance": 0
+            },
+            {
+              "key": "nominalizationPer1k",
+              "label": "名词化/千字",
+              "value": 2.95,
+              "baseline": 3.4017,
+              "band": [
+                0,
+                8.5042
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "density",
+              "distance": 0
+            },
+            {
+              "key": "passivePer1k",
+              "label": "被动式/千字",
+              "value": 0,
+              "baseline": 0,
+              "band": [
+                0,
+                0.5
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "density",
+              "distance": 0
+            },
+            {
+              "key": "connectiveChainRatio",
+              "label": "连词开头句",
+              "value": 0,
+              "baseline": 0,
+              "band": [
+                0,
+                0.04
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "density",
+              "distance": 0
+            },
+            {
+              "key": "dashPer1k",
+              "label": "破折号/千字",
+              "value": 0,
+              "baseline": 0,
+              "band": [
+                0,
+                0.4
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "density",
+              "distance": 0
+            },
+            {
+              "key": "ellipsisPer1k",
+              "label": "省略号/千字",
+              "value": 2.95,
+              "baseline": 3.2683,
+              "band": [
+                0,
+                8.1708
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "density",
+              "distance": 0
+            },
+            {
+              "key": "questionPer1k",
+              "label": "问号/千字",
+              "value": 5.9,
+              "baseline": 6.4967,
+              "band": [
+                0,
+                16.2417
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "lexicon",
+              "distance": 0
+            },
+            {
+              "key": "exclaimPer1k",
+              "label": "感叹号/千字",
+              "value": 0,
+              "baseline": 0,
+              "band": [
+                0,
+                0.2
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "lexicon",
+              "distance": 0
+            },
+            {
+              "key": "topOpenerShare",
+              "label": "句首最高频占比",
+              "value": 0.214,
+              "baseline": 0.2168,
+              "band": [
+                0.1173,
+                0.3163
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "lexicon",
+              "distance": 0
+            },
+            {
+              "key": "topTrigramShare",
+              "label": "三字最高频占比",
+              "value": 0.0344,
+              "baseline": 0.0353,
+              "band": [
+                0.0153,
+                0.0553
+              ],
+              "status": "close",
+              "direction": "in",
+              "family": "lexicon",
+              "distance": 0
+            }
+          ],
+          "summary": {
+            "close": 20,
+            "deviate": 0,
+            "unknown": 0
+          }
+        },
+        "chapters": [
+          {
+            "number": 1,
+            "title": "",
+            "stats": {
+              "sentences": 7,
+              "paragraphs": 3,
+              "midRatio": 0.333,
+              "repRatio": 0
+            },
+            "hits": []
+          },
+          {
+            "number": 2,
+            "title": "",
+            "stats": {
+              "sentences": 8,
+              "paragraphs": 4,
+              "midRatio": 0.25,
+              "repRatio": 0
+            },
+            "hits": []
+          },
+          {
+            "number": 3,
+            "title": "",
+            "stats": {
+              "sentences": 6,
+              "paragraphs": 3,
+              "midRatio": 0,
+              "repRatio": 0
+            },
+            "hits": []
+          },
+          {
+            "number": 4,
+            "title": "",
+            "stats": {
+              "sentences": 6,
+              "paragraphs": 3,
+              "midRatio": 0,
+              "repRatio": 0
+            },
+            "hits": [
+              {
+                "kind": "ban",
+                "family": "template",
+                "evidence": "套话 ×1（心中一动…）",
+                "text": "到了山顶，雾散了。林昭心中一动，仿佛看见了什么。 「那是……」他…",
+                "at": 11,
+                "chapter": 4,
+                "count": 1,
+                "samples": [
+                  "到了山顶，雾散了。林昭心中一动，仿佛看见了什么。 「那是……」他…"
+                ]
+              }
+            ]
+          },
+          {
+            "number": 5,
+            "title": "",
+            "stats": {
+              "sentences": 6,
+              "paragraphs": 3,
+              "midRatio": 0.333,
+              "repRatio": 0
+            },
+            "hits": [
+              {
+                "kind": "emotion",
+                "family": "template",
+                "evidence": "情绪直写 ×1",
+                "text": "山风呼啸。林昭握紧了拳头。他忽然感到一阵紧张，心跳得厉害。 「走。」沈砚说。…",
+                "at": 16,
+                "chapter": 5,
+                "count": 1,
+                "samples": [
+                  "山风呼啸。林昭握紧了拳头。他忽然感到一阵紧张，心跳得厉害。 「走。」沈砚说。…"
+                ]
+              }
+            ]
+          },
+          {
+            "number": 6,
+            "title": "",
+            "stats": {
+              "sentences": 5,
+              "paragraphs": 3,
+              "midRatio": 0,
+              "repRatio": 0
+            },
+            "hits": [
+              {
+                "kind": "ban",
+                "family": "template",
+                "evidence": "套话 ×2（不由得、忍不住…）",
+                "text": "穿过松林，眼前豁然开朗。林昭不由得停住脚步。 「这里就是青云深谷？」…",
+                "at": 14,
+                "chapter": 6,
+                "count": 2,
+                "samples": [
+                  "穿过松林，眼前豁然开朗。林昭不由得停住脚步。 「这里就是青云深谷？」…",
+                  "…住脚步。 「这里就是青云深谷？」他忍不住问。 沈砚微微点头。"
+                ]
+              }
+            ]
+          }
+        ],
+        "devices": {
+          "devices": [],
+          "flagged": 0,
+          "note": "没有片段在 ≥3 章里同时出现（收尾装置不重复）",
+          "thresholds": {
+            "warn": 3,
+            "flag": 5,
+            "tail": 3,
+            "gram": 4
+          }
+        },
+        "report": "# 文风体检：6 章 / 365 字\n\n**判定：single** —— 只有一条孤立的信号，没有成族——按合取判据，这不足以说明问题，但证据仍然列出来给你自己看。\n\n> 基线与口径：本书前 6 章自校准；逐维区间为「均值 ± 半宽」，半宽取本书 p10–p90 的一半。\n> 本工具不输出分数、不排 AI 概率；level 只表示「有几族独立信号同时偏离你的常态」。\n\n## 信号族\n### ○ 模板腔（句式套子/情绪直写/套话）（单条，不成族）\n- 4 处命中（分布在 3 章）：第4章 套话 ×1（心中一动…）；第5章 情绪直写 ×1；第6章 套话 ×2（不由得、忍不住…）\n\n## 指纹偏离（0/20 维偏离）\n二十维全部落在你自己的区间内。\n\n## 跨章收尾装置\n没有片段在 ≥3 章里同时出现（收尾装置不重复）\n\n## 命中最多的章\n### 第 6 章（50 字，2 处）\n- 套话 ×2（不由得、忍不住…）\n  - 「穿过松林，眼前豁然开朗。林昭不由得停住脚步。 「这里就是青云深谷？」…」\n  - 「…住脚步。 「这里就是青云深谷？」他忍不住问。 沈砚微微点头。」\n\n### 第 4 章（55 字，1 处）\n- 套话 ×1（心中一动…）\n  - 「到了山顶，雾散了。林昭心中一动，仿佛看见了什么。 「那是……」他…」\n\n### 第 5 章（53 字，1 处）\n- 情绪直写 ×1\n  - 「山风呼啸。林昭握紧了拳头。他忽然感到一阵紧张，心跳得厉害。 「走。」沈砚说。…」\n\n## 怎么用\n- 先看**成族**的条目：单条命中大多可以不管，同一族里两条以上才值得回看。\n- 「跨章收尾装置」是最省力的一条：把用得最多的那个收尾动作换掉一章，全书的复读感就散了一半。\n- 想检查新章有没有跑偏，先对已定稿的章节跑 `mode=calibrate`，把 JSON 存下来当 baseline 传回来。"
+      }
+    },
+    {
+      "module": "style",
+      "fn": "analyzeStyle",
+      "input": {
+        "chapters": [
+          {
+            "number": 1,
+            "text": "他心中一动，不由自主地笑了。虽然他嘴上不说，但是心里明白。\n\n他忽然感到一阵紧张。\n\n「不是逃避，而是选择。」他说道。\n\n他心中暗道，这也许就是命运。他心中一动，不由自主地笑了。虽然他嘴上不说，但是心里明白。\n\n他忽然感到一阵紧张。\n\n「不是逃避，而是选择。」他说道。\n\n他心中暗道，这也许就是命运。"
+          },
+          {
+            "number": 2,
+            "text": "众人不禁倒吸一口凉气。空气仿佛凝固了。\n\n「众所周知，实力为尊。」长老缓缓道。\n\n一种莫名的压迫感涌上心头。众人不禁倒吸一口凉气。空气仿佛凝固了。\n\n「众所周知，实力为尊。」长老缓缓道。\n\n一种莫名的压迫感涌上心头。"
+          }
+        ],
+        "mode": "flavor"
+      },
+      "expected": {
+        "ok": true,
+        "level": "single",
+        "verdict": {
+          "families": [
+            {
+              "family": "template",
+              "label": "模板腔（句式套子/情绪直写/套话）",
+              "signals": [
+                "22 处命中（分布在 2 章）：第1章 模板句「转折」×2；第1章 模板句「否定-修正」×2；第1章 情绪直写 ×2"
+              ],
+              "verdict": "note"
+            },
+            {
+              "family": "density",
+              "label": "密度（定语链/信息停滞）",
+              "signals": [
+                "5 处命中（分布在 2 章）：第1章 信息停滞 3 段（新词率 <12%）；第2章 信息停滞 2 段（新词率 <12%）"
+              ],
+              "verdict": "note"
+            }
+          ],
+          "over": [],
+          "level": "single"
+        },
+        "fingerprint": {
+          "chars": 238,
+          "sentences": 22,
+          "paragraphs": 12,
+          "values": {
+            "sentenceMean": 10.82,
+            "sentenceCv": 0.261,
+            "paragraphMean": 19.83,
+            "paragraphCv": 0.464,
+            "dialogueRatio": 0.168,
+            "shortRatio": 0.273,
+            "longRatio": 0,
+            "abstractPer1k": 33.61,
+            "explanationPer1k": 0,
+            "functionWordRatio": 0.16,
+            "mattr": 0.822,
+            "nominalizationPer1k": 16.81,
+            "passivePer1k": 0,
+            "connectiveChainRatio": 0,
+            "dashPer1k": 0,
+            "ellipsisPer1k": 0,
+            "questionPer1k": 0,
+            "exclaimPer1k": 0,
+            "topOpenerShare": 0.277,
+            "topTrigramShare": 0.0453
+          }
+        },
+        "baseline": {
+          "values": {
+            "sentenceMean": 10.75,
+            "sentenceCv": 0.2575,
+            "paragraphMean": 19.855,
+            "paragraphCv": 0.443,
+            "dialogueRatio": 0.1725,
+            "shortRatio": 0.2835,
+            "longRatio": 0,
+            "abstractPer1k": 37.245,
+            "explanationPer1k": 0,
+            "functionWordRatio": 0.1485,
+            "mattr": 0.81,
+            "nominalizationPer1k": 17.245,
+            "passivePer1k": 0,
+            "connectiveChainRatio": 0,
+            "dashPer1k": 0,
+            "ellipsisPer1k": 0,
+            "questionPer1k": 0,
+            "exclaimPer1k": 0,
+            "topOpenerShare": 0.2665,
+            "topTrigramShare": 0.0437
+          },
+          "bands": {
+            "sentenceMean": {
+              "band": [
+                7,
+                14.5
+              ],
+              "n": 2
+            },
+            "sentenceCv": {
+              "band": [
+                0.1375,
+                0.3775
+              ],
+              "n": 2
+            },
+            "paragraphMean": {
+              "band": [
+                7.855,
+                31.855
+              ],
+              "n": 2
+            },
+            "paragraphCv": {
+              "band": [
+                0.293,
+                0.593
+              ],
+              "n": 2
+            },
+            "dialogueRatio": {
+              "band": [
+                0.0825,
+                0.2625
+              ],
+              "n": 2
+            },
+            "shortRatio": {
+              "band": [
+                0.1437,
+                0.4233
+              ],
+              "n": 2
+            },
+            "longRatio": {
+              "band": [
+                0,
+                0.06
+              ],
+              "n": 2
+            },
+            "abstractPer1k": {
+              "band": [
+                9.939,
+                64.551
+              ],
+              "n": 2
+            },
+            "explanationPer1k": {
+              "band": [
+                0,
+                1.2
+              ],
+              "n": 2
+            },
+            "functionWordRatio": {
+              "band": [
+                0.0663,
+                0.2307
+              ],
+              "n": 2
+            },
+            "mattr": {
+              "band": [
+                0.6278,
+                0.9923
+              ],
+              "n": 2
+            },
+            "nominalizationPer1k": {
+              "band": [
+                13.365,
+                21.1252
+              ],
+              "n": 2
+            },
+            "passivePer1k": {
+              "band": [
+                0,
+                0.75
+              ],
+              "n": 2
+            },
+            "connectiveChainRatio": {
+              "band": [
+                0,
+                0.06
+              ],
+              "n": 2
+            },
+            "dashPer1k": {
+              "band": [
+                0,
+                0.6
+              ],
+              "n": 2
+            },
+            "ellipsisPer1k": {
+              "band": [
+                0,
+                0.6
+              ],
+              "n": 2
+            },
+            "questionPer1k": {
+              "band": [
+                0,
+                0.45
+              ],
+              "n": 2
+            },
+            "exclaimPer1k": {
+              "band": [
+                0,
+                0.3
+              ],
+              "n": 2
+            },
+            "topOpenerShare": {
+              "band": [
+                0.1867,
+                0.3463
+              ],
+              "n": 2
+            },
+            "topTrigramShare": {
+              "band": [
+                0.0137,
+                0.0737
+              ],
+              "n": 2
+            }
+          },
+          "samples": 2,
+          "provisional": true
+        },
+        "compared": {
+          "dimensions": [],
+          "summary": {
+            "close": 0,
+            "deviate": 0,
+            "unknown": 0
+          }
+        },
+        "chapters": [
+          {
+            "number": 1,
+            "title": "",
+            "stats": {
+              "sentences": 12,
+              "paragraphs": 7,
+              "midRatio": 0.143,
+              "repRatio": 0
+            },
+            "hits": [
+              {
+                "kind": "template",
+                "family": "template",
+                "evidence": "模板句「转折」×2",
+                "text": "虽然他嘴上不说，但是心里明白",
+                "at": -1,
+                "chapter": 1,
+                "rule": "虽然|但是",
+                "count": 2
+              },
+              {
+                "kind": "template",
+                "family": "template",
+                "evidence": "模板句「否定-修正」×2",
+                "text": "「不是逃避，而是选择",
+                "at": -1,
+                "chapter": 1,
+                "rule": "不是|而是",
+                "count": 2
+              },
+              {
+                "kind": "emotion",
+                "family": "template",
+                "evidence": "情绪直写 ×2",
+                "text": "…他嘴上不说，但是心里明白。 他忽然感到一阵紧张。 「不是逃避，而是选择。」他说道…",
+                "at": 34,
+                "chapter": 1,
+                "count": 2,
+                "samples": [
+                  "…他嘴上不说，但是心里明白。 他忽然感到一阵紧张。 「不是逃避，而是选择。」他说道…",
+                  "…他嘴上不说，但是心里明白。 他忽然感到一阵紧张。 「不是逃避，而是选择。」他说道…"
+                ]
+              },
+              {
+                "kind": "ban",
+                "family": "template",
+                "evidence": "套话 ×6（心中一动、不由自主、心中暗道…）",
+                "text": "他心中一动，不由自主地笑了。虽然他嘴上不说，但…",
+                "at": 1,
+                "chapter": 1,
+                "count": 6,
+                "samples": [
+                  "他心中一动，不由自主地笑了。虽然他嘴上不说，但…",
+                  "他心中一动，不由自主地笑了。虽然他嘴上不说，但是心里明白…",
+                  "…不是逃避，而是选择。」他说道。 他心中暗道，这也许就是命运。他心中一动，不由自…",
+                  "…。 他心中暗道，这也许就是命运。他心中一动，不由自主地笑了。虽然他嘴上不说，但…",
+                  "…中暗道，这也许就是命运。他心中一动，不由自主地笑了。虽然他嘴上不说，但是心里明白…",
+                  "…不是逃避，而是选择。」他说道。 他心中暗道，这也许就是命运。"
+                ]
+              },
+              {
+                "kind": "lowinfo",
+                "family": "density",
+                "evidence": "信息停滞 3 段（新词率 <12%）",
+                "text": "他忽然感到一阵紧张。",
+                "at": -1,
+                "chapter": 1,
+                "count": 3,
+                "samples": [
+                  "第 5 段（新词率 0%）：他忽然感到一阵紧张。",
+                  "第 6 段（新词率 0%）：「不是逃避，而是选择。」他说道。",
+                  "第 7 段（新词率 0%）：他心中暗道，这也许就是命运。"
+                ]
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "title": "",
+            "stats": {
+              "sentences": 10,
+              "paragraphs": 5,
+              "midRatio": 0.2,
+              "repRatio": 0
+            },
+            "hits": [
+              {
+                "kind": "ban",
+                "family": "template",
+                "evidence": "套话 ×10（不禁、空气仿佛凝固、众所周知…）",
+                "text": "众人不禁倒吸一口凉气。空气仿佛凝固了。 「…",
+                "at": 2,
+                "chapter": 2,
+                "count": 10,
+                "samples": [
+                  "众人不禁倒吸一口凉气。空气仿佛凝固了。 「…",
+                  "众人不禁倒吸一口凉气。空气仿佛凝固了。 「众所周知，实力为尊。」长老…",
+                  "…倒吸一口凉气。空气仿佛凝固了。 「众所周知，实力为尊。」长老缓缓道。 一种莫…",
+                  "…所周知，实力为尊。」长老缓缓道。 一种莫名的压迫感涌上心头。众人不禁倒吸一口凉气…",
+                  "…。」长老缓缓道。 一种莫名的压迫感涌上心头。众人不禁倒吸一口凉气。空气仿佛凝固…",
+                  "…。 一种莫名的压迫感涌上心头。众人不禁倒吸一口凉气。空气仿佛凝固了。 「…"
+                ]
+              },
+              {
+                "kind": "lowinfo",
+                "family": "density",
+                "evidence": "信息停滞 2 段（新词率 <12%）",
+                "text": "「众所周知，实力为尊。」长老缓缓道。",
+                "at": -1,
+                "chapter": 2,
+                "count": 2,
+                "samples": [
+                  "第 4 段（新词率 0%）：「众所周知，实力为尊。」长老缓缓道。",
+                  "第 5 段（新词率 0%）：一种莫名的压迫感涌上心头。"
+                ]
+              }
+            ]
+          }
+        ],
+        "devices": {
+          "devices": [],
+          "note": "章节少于 3 章，跨章装置无法统计（同一片段至少要 3 章才能看出复读）"
+        },
+        "report": "# 文风体检：2 章 / 258 字\n\n**判定：single** —— 只有一条孤立的信号，没有成族——按合取判据，这不足以说明问题，但证据仍然列出来给你自己看。\n\n> 基线与口径：本书前 2 章自校准（不足 3 章，区间已放宽 1.5 倍，不可靠）；逐维区间为「均值 ± 半宽」，半宽取本书 p10–p90 的一半。\n> 本工具不输出分数、不排 AI 概率；level 只表示「有几族独立信号同时偏离你的常态」。\n> ⚠ 基线只有 2 章，区间窄且不稳，偏离判定仅供参考。\n\n## 信号族\n### ○ 模板腔（句式套子/情绪直写/套话）（单条，不成族）\n- 22 处命中（分布在 2 章）：第1章 模板句「转折」×2；第1章 模板句「否定-修正」×2；第1章 情绪直写 ×2\n\n### ○ 密度（定语链/信息停滞）（单条，不成族）\n- 5 处命中（分布在 2 章）：第1章 信息停滞 3 段（新词率 <12%）；第2章 信息停滞 2 段（新词率 <12%）\n\n## 跨章收尾装置\n章节少于 3 章，跨章装置无法统计（同一片段至少要 3 章才能看出复读）\n\n## 命中最多的章\n### 第 1 章（150 字，15 处）\n- 模板句「转折」×2\n- 模板句「否定-修正」×2\n- 情绪直写 ×2\n  - 「…他嘴上不说，但是心里明白。 他忽然感到一阵紧张。 「不是逃避，而是选择。」他说道…」\n  - 「…他嘴上不说，但是心里明白。 他忽然感到一阵紧张。 「不是逃避，而是选择。」他说道…」\n- 套话 ×6（心中一动、不由自主、心中暗道…）\n  - 「他心中一动，不由自主地笑了。虽然他嘴上不说，但…」\n  - 「他心中一动，不由自主地笑了。虽然他嘴上不说，但是心里明白…」\n- 信息停滞 3 段（新词率 <12%）\n  - 「第 5 段（新词率 0%）：他忽然感到一阵紧张。」\n  - 「第 6 段（新词率 0%）：「不是逃避，而是选择。」他说道。」\n\n### 第 2 章（108 字，12 处）\n- 套话 ×10（不禁、空气仿佛凝固、众所周知…）\n  - 「众人不禁倒吸一口凉气。空气仿佛凝固了。 「…」\n  - 「众人不禁倒吸一口凉气。空气仿佛凝固了。 「众所周知，实力为尊。」长老…」\n- 信息停滞 2 段（新词率 <12%）\n  - 「第 4 段（新词率 0%）：「众所周知，实力为尊。」长老缓缓道。」\n  - 「第 5 段（新词率 0%）：一种莫名的压迫感涌上心头。」\n\n## 怎么用\n- 先看**成族**的条目：单条命中大多可以不管，同一族里两条以上才值得回看。\n- 「跨章收尾装置」是最省力的一条：把用得最多的那个收尾动作换掉一章，全书的复读感就散了一半。\n- 想检查新章有没有跑偏，先对已定稿的章节跑 `mode=calibrate`，把 JSON 存下来当 baseline 传回来。"
+      }
+    },
+    {
+      "module": "deslop",
+      "fn": "compileDeslop",
+      "input": {
+        "chapters": [
+          {
+            "number": 1,
+            "text": "他心中一动，不由自主地笑了。虽然他嘴上不说，但是心里明白。\n\n他忽然感到一阵紧张。\n\n「不是逃避，而是选择。」他说道。\n\n他心中暗道，这也许就是命运。他心中一动，不由自主地笑了。虽然他嘴上不说，但是心里明白。\n\n他忽然感到一阵紧张。\n\n「不是逃避，而是选择。」他说道。\n\n他心中暗道，这也许就是命运。"
+          },
+          {
+            "number": 2,
+            "text": "众人不禁倒吸一口凉气。空气仿佛凝固了。\n\n「众所周知，实力为尊。」长老缓缓道。\n\n一种莫名的压迫感涌上心头。众人不禁倒吸一口凉气。空气仿佛凝固了。\n\n「众所周知，实力为尊。」长老缓缓道。\n\n一种莫名的压迫感涌上心头。"
+          }
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "chapters": 2,
+        "families": {
+          "template": {
+            "hits": 22,
+            "chapters": 2
+          },
+          "density": {
+            "hits": 5,
+            "chapters": 2
+          },
+          "repeat": {
+            "hits": 0,
+            "chapters": 0
+          },
+          "rhythm": {
+            "hits": 0,
+            "chapters": 0
+          },
+          "device": {
+            "hits": 0,
+            "chapters": 0
+          }
+        },
+        "instructions": [
+          {
+            "family": "template",
+            "label": "模板腔",
+            "loss": "句式像套子、情绪靠直说，读者读到这里会出戏。",
+            "fix": "能删标记词就删；情绪改成可感知的动作或生理反应，别用「他感到/心中涌起」。",
+            "example": "「他感到一阵紧张，心跳不由自主加快」→「他攥紧纸杯，水洒出来一些」。",
+            "hits": 22,
+            "chapters": 2,
+            "evidence": "第1章 模板句「转折」×2"
+          },
+          {
+            "family": "template",
+            "label": "模板腔",
+            "loss": "句式像套子、情绪靠直说，读者读到这里会出戏。",
+            "fix": "能删标记词就删；情绪改成可感知的动作或生理反应，别用「他感到/心中涌起」。",
+            "example": "「他感到一阵紧张，心跳不由自主加快」→「他攥紧纸杯，水洒出来一些」。",
+            "hits": 22,
+            "chapters": 2,
+            "evidence": "第1章 模板句「否定-修正」×2"
+          },
+          {
+            "family": "template",
+            "label": "模板腔",
+            "loss": "句式像套子、情绪靠直说，读者读到这里会出戏。",
+            "fix": "能删标记词就删；情绪改成可感知的动作或生理反应，别用「他感到/心中涌起」。",
+            "example": "「他感到一阵紧张，心跳不由自主加快」→「他攥紧纸杯，水洒出来一些」。",
+            "hits": 22,
+            "chapters": 2,
+            "evidence": "第1章 情绪直写 ×2"
+          },
+          {
+            "family": "template",
+            "label": "模板腔",
+            "loss": "句式像套子、情绪靠直说，读者读到这里会出戏。",
+            "fix": "能删标记词就删；情绪改成可感知的动作或生理反应，别用「他感到/心中涌起」。",
+            "example": "「他感到一阵紧张，心跳不由自主加快」→「他攥紧纸杯，水洒出来一些」。",
+            "hits": 22,
+            "chapters": 2,
+            "evidence": "第1章 套话 ×6（心中一动、不由自主、心中暗道…）"
+          },
+          {
+            "family": "template",
+            "label": "模板腔",
+            "loss": "句式像套子、情绪靠直说，读者读到这里会出戏。",
+            "fix": "能删标记词就删；情绪改成可感知的动作或生理反应，别用「他感到/心中涌起」。",
+            "example": "「他感到一阵紧张，心跳不由自主加快」→「他攥紧纸杯，水洒出来一些」。",
+            "hits": 22,
+            "chapters": 2,
+            "evidence": "第2章 套话 ×10（不禁、空气仿佛凝固、众所周知…）"
+          },
+          {
+            "family": "density",
+            "label": "堆叠与停滞",
+            "loss": "长定语连串、段内信息不推进，读着发闷。",
+            "fix": "把长定语拆成短句或砍到只剩关键一个；停滞段问一句「这段推进了什么」，删掉重复的。",
+            "example": "「见过的、属于另一个世界的、沉默的那些人」→「那些人他都见过」，或直接白描。",
+            "hits": 5,
+            "chapters": 2,
+            "evidence": "第1章 信息停滞 3 段（新词率 <12%）"
+          },
+          {
+            "family": "density",
+            "label": "堆叠与停滞",
+            "loss": "长定语连串、段内信息不推进，读着发闷。",
+            "fix": "把长定语拆成短句或砍到只剩关键一个；停滞段问一句「这段推进了什么」，删掉重复的。",
+            "example": "「见过的、属于另一个世界的、沉默的那些人」→「那些人他都见过」，或直接白描。",
+            "hits": 5,
+            "chapters": 2,
+            "evidence": "第2章 信息停滞 2 段（新词率 <12%）"
+          }
+        ],
+        "passes": [
+          {
+            "no": 1,
+            "name": "去泛化",
+            "rule": "删抽象情绪总结、假深度、空洞结论；意义膨胀缩到具体后果；工整对比打散。能删就删，不能删用具体细节替换。"
+          },
+          {
+            "no": 2,
+            "name": "去书面化",
+            "rule": "小说里的分析词（机制/结构/逻辑）、体制用语（进一步/落实）换日常表达；专业术语只留必要的。保留专业场景的正式用语。"
+          }
+        ],
+        "protect": [
+          "人名/地名/数字/章节标题原样保留",
+          "伏笔、钩子、因果锚点、情绪承接不可删——删前先确认 Doesn't break 情节",
+          "确属剧情需要的命中可保留并说明理由，或登记本书白名单",
+          "只改表达与用笔；改事件/动机/结果须先出设计提案获授权",
+          "拿不准的标 [需复核]，不要直接删或塞回正文"
+        ],
+        "level": {
+          "key": "medium",
+          "label": "中度",
+          "maxDelete": 25,
+          "pass": "第 1 遍 + 第 2 遍（去书面化）"
+        },
+        "brief": "# 去 AI 味改写 brief\n- 范围：2 章，命中 27 处；建议强度 中度（第 1 遍 + 第 2 遍（去书面化），删除上限 ≤25%）。\n- 命中是线索不是判决：逐条看原文语境，确属剧情需要可保留并说明理由。\n\n## 改写步骤（按顺序）\n1. 去泛化：删抽象情绪总结、假深度、空洞结论；意义膨胀缩到具体后果；工整对比打散。能删就删，不能删用具体细节替换。\n2. 去书面化：小说里的分析词（机制/结构/逻辑）、体制用语（进一步/落实）换日常表达；专业术语只留必要的。保留专业场景的正式用语。\n\n## 逐条问题与最小改法\n1. [模板腔] 第1章 模板句「转折」×2\n   - 读感损失：句式像套子、情绪靠直说，读者读到这里会出戏。\n   - 最小改法：能删标记词就删；情绪改成可感知的动作或生理反应，别用「他感到/心中涌起」。\n   - 范例：「他感到一阵紧张，心跳不由自主加快」→「他攥紧纸杯，水洒出来一些」。\n2. [模板腔] 第1章 模板句「否定-修正」×2\n   - 读感损失：句式像套子、情绪靠直说，读者读到这里会出戏。\n   - 最小改法：能删标记词就删；情绪改成可感知的动作或生理反应，别用「他感到/心中涌起」。\n   - 范例：「他感到一阵紧张，心跳不由自主加快」→「他攥紧纸杯，水洒出来一些」。\n3. [模板腔] 第1章 情绪直写 ×2\n   - 读感损失：句式像套子、情绪靠直说，读者读到这里会出戏。\n   - 最小改法：能删标记词就删；情绪改成可感知的动作或生理反应，别用「他感到/心中涌起」。\n   - 范例：「他感到一阵紧张，心跳不由自主加快」→「他攥紧纸杯，水洒出来一些」。\n4. [模板腔] 第1章 套话 ×6（心中一动、不由自主、心中暗道…）\n   - 读感损失：句式像套子、情绪靠直说，读者读到这里会出戏。\n   - 最小改法：能删标记词就删；情绪改成可感知的动作或生理反应，别用「他感到/心中涌起」。\n   - 范例：「他感到一阵紧张，心跳不由自主加快」→「他攥紧纸杯，水洒出来一些」。\n5. [模板腔] 第2章 套话 ×10（不禁、空气仿佛凝固、众所周知…）\n   - 读感损失：句式像套子、情绪靠直说，读者读到这里会出戏。\n   - 最小改法：能删标记词就删；情绪改成可感知的动作或生理反应，别用「他感到/心中涌起」。\n   - 范例：「他感到一阵紧张，心跳不由自主加快」→「他攥紧纸杯，水洒出来一些」。\n6. [堆叠与停滞] 第1章 信息停滞 3 段（新词率 <12%）\n   - 读感损失：长定语连串、段内信息不推进，读着发闷。\n   - 最小改法：把长定语拆成短句或砍到只剩关键一个；停滞段问一句「这段推进了什么」，删掉重复的。\n   - 范例：「见过的、属于另一个世界的、沉默的那些人」→「那些人他都见过」，或直接白描。\n7. [堆叠与停滞] 第2章 信息停滞 2 段（新词率 <12%）\n   - 读感损失：长定语连串、段内信息不推进，读着发闷。\n   - 最小改法：把长定语拆成短句或砍到只剩关键一个；停滞段问一句「这段推进了什么」，删掉重复的。\n   - 范例：「见过的、属于另一个世界的、沉默的那些人」→「那些人他都见过」，或直接白描。\n\n## 保护清单（改「怎么说」不改「说什么」）\n- 人名/地名/数字/章节标题原样保留\n- 伏笔、钩子、因果锚点、情绪承接不可删——删前先确认 Doesn't break 情节\n- 确属剧情需要的命中可保留并说明理由，或登记本书白名单\n- 只改表达与用笔；改事件/动机/结果须先出设计提案获授权\n- 拿不准的标 [需复核]，不要直接删或塞回正文\n\n改稿前先备份原稿；改后按同口径复扫，重点看是否引入新套式。",
+        "report": "去味工作台：2 章，命中 27 处，建议中度（删除上限 ≤25%）。\n· 模板腔：第1章 模板句「转折」×2\n· 模板腔：第1章 模板句「否定-修正」×2\n· 模板腔：第1章 情绪直写 ×2\n· 模板腔：第1章 套话 ×6（心中一动、不由自主、心中暗道…）\n· 模板腔：第2章 套话 ×10（不禁、空气仿佛凝固、众所周知…）\n· 堆叠与停滞：第1章 信息停滞 3 段（新词率 <12%）\n· …另有 1 条，见 instructions / brief\nbrief 可直接交给模型/写手照着改；只改表达不改事实。"
+      }
+    },
+    {
+      "module": "materials",
+      "fn": "lexicon",
+      "input": [
+        {
+          "text": "剑光如雪",
+          "tags": [
+            "剑",
+            "雪"
+          ]
+        },
+        {
+          "id": "lex-0001",
+          "text": "山雨欲来",
+          "kind": "phrase"
+        },
+        {
+          "id": "lex-0001",
+          "text": "风满楼",
+          "kind": "bad"
+        }
+      ],
+      "expected": {
+        "normalized": [
+          {
+            "id": "lex-0001",
+            "text": "剑光如雪",
+            "kind": "word",
+            "tags": [
+              "剑",
+              "雪"
+            ],
+            "note": "",
+            "source": ""
+          },
+          {
+            "id": "lex-0001-2",
+            "text": "山雨欲来",
+            "kind": "phrase",
+            "tags": [],
+            "note": "",
+            "source": ""
+          },
+          {
+            "id": "lex-0001-3",
+            "text": "风满楼",
+            "kind": "word",
+            "tags": [],
+            "note": "",
+            "source": ""
+          }
+        ],
+        "validate": {
+          "ok": true,
+          "problems": []
+        },
+        "recall": {
+          "rows": [
+            {
+              "id": "lex-0001",
+              "text": "剑光如雪",
+              "kind": "word",
+              "tags": [
+                "剑",
+                "雪"
+              ],
+              "note": "",
+              "source": ""
+            }
+          ],
+          "total": 1,
+          "limit": 8
+        }
+      }
+    },
+    {
+      "module": "materials",
+      "fn": "hotspot",
+      "input": {
+        "cards": [
+          {
+            "id": "h1",
+            "title": "仙侠回暖",
+            "source": "起点",
+            "date": "2026-12-01",
+            "tags": [
+              "仙侠"
+            ],
+            "category": "title"
+          },
+          {
+            "id": "h2",
+            "title": "仙侠新番",
+            "source": "番茄",
+            "date": "2026-12-10",
+            "tags": [
+              "仙侠"
+            ],
+            "category": "title"
+          }
+        ],
+        "lines": "仙侠回暖 | 起点 | 2026-12-01 | 仙侠 | 备注"
+      },
+      "expected": {
+        "normalized": [
+          {
+            "id": "h1",
+            "title": "仙侠回暖",
+            "source": "起点",
+            "date": "2026-12-01",
+            "category": "title",
+            "url": "",
+            "tags": [
+              "仙侠"
+            ],
+            "note": ""
+          },
+          {
+            "id": "h2",
+            "title": "仙侠新番",
+            "source": "番茄",
+            "date": "2026-12-10",
+            "category": "title",
+            "url": "",
+            "tags": [
+              "仙侠"
+            ],
+            "note": ""
+          }
+        ],
+        "validate": {
+          "ok": true,
+          "problems": []
+        },
+        "recall": {
+          "rows": [
+            {
+              "id": "h2",
+              "title": "仙侠新番",
+              "source": "番茄",
+              "date": "2026-12-10",
+              "category": "title",
+              "url": "",
+              "tags": [
+                "仙侠"
+              ],
+              "note": ""
+            },
+            {
+              "id": "h1",
+              "title": "仙侠回暖",
+              "source": "起点",
+              "date": "2026-12-01",
+              "category": "title",
+              "url": "",
+              "tags": [
+                "仙侠"
+              ],
+              "note": ""
+            }
+          ],
+          "total": 2,
+          "windowed": 2,
+          "limit": 8
+        },
+        "lines": [
+          {
+            "title": "仙侠回暖",
+            "source": "起点",
+            "date": "2026-12-01",
+            "tags": [
+              "仙侠"
+            ],
+            "note": "备注"
+          }
+        ],
+        "dateOk": true,
+        "dateBad": false
+      }
+    }
+  ]
+}

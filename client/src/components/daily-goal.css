@@ -1,0 +1,130 @@
+.daily-goal {
+  container-type: inline-size;
+  margin-top: 14px;
+  padding: 16px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.daily-goal-heading,
+.daily-goal-title,
+.daily-goal-actions,
+.daily-goal-metrics,
+.daily-goal-status,
+.daily-goal-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.daily-goal-heading {
+  justify-content: space-between;
+}
+
+.daily-goal-title svg {
+  color: var(--accent-bright);
+}
+
+.daily-goal-title time,
+.daily-goal-note {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.daily-goal-note,
+.daily-goal [role="alert"] {
+  line-height: 1.65;
+  margin: 8px 0 0;
+}
+
+.daily-goal-progress {
+  --goal-color: var(--accent);
+  margin: 12px 0;
+}
+
+.daily-goal-metrics {
+  column-gap: 16px;
+}
+
+.daily-goal-metrics strong {
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.daily-goal-streak {
+  margin-inline-start: auto;
+}
+
+.daily-goal-status {
+  gap: 4px;
+  color: var(--text-dim);
+}
+
+.daily-goal-progress.is-reached {
+  --goal-color: var(--ok);
+}
+
+.daily-goal-progress.is-reached .daily-goal-status {
+  color: var(--ok);
+}
+
+.daily-goal-track {
+  height: 7px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text) 10%, var(--bg-panel));
+  border-radius: 10px;
+}
+
+.daily-goal-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--goal-color);
+}
+
+.daily-goal-form {
+  margin: 12px 0 4px;
+}
+
+.daily-goal-form input {
+  min-width: 0;
+  width: 18ch;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.daily-goal-announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.daily-goal [role="alert"] {
+  color: var(--danger);
+}
+
+.daily-goal :is(button, input):focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
+}
+
+@container (max-width: 460px) {
+  .daily-goal-heading,
+  .daily-goal-metrics {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .daily-goal-streak {
+    margin-inline-start: 0;
+  }
+
+  .daily-goal-form .daily-goal-actions {
+    flex-basis: 100%;
+  }
+}
